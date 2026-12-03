@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Tra Cứu & Hướng Dẫn Lắp Mặt Bích - Cấp Nước Công Trường</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&family=JetBrains+Mono:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            500: '#2563eb',
+                            600: '#1d4ed8',
+                            700: '#1e40af',
+                            800: '#1e3a8a',
+                            900: '#172554',
+                        },
+                        safety: {
+                            yellow: '#facc15',
+                            orange: '#ea580c',
+                            red: '#dc2626',
+                            green: '#16a34a'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* High-contrast outdoor readability & touch ergonomics */
+        body {
+            -webkit-tap-highlight-color: transparent;
+            touch-action: manipulation;
+        }
+
+        /* Active LED pulse on bolt hole */
+        @keyframes ledGlow {
+            0%, 100% {
+                transform: scale(1);
+                filter: drop-shadow(0 0 4px rgba(239, 68, 68, 0.9));
+            }
+            50% {
+                transform: scale(1.24);
+                filter: drop-shadow(0 0 12px rgba(239, 68, 68, 1));
+            }
+        }
+        .led-active {
+            animation: ledGlow 0.8s infinite ease-in-out;
+            transform-box: fill-box;
+            transform-origin: center;
+        }
+
+        /* Active selection button elevation */
+        .btn-choice-active {
+            background-color: #1d4ed8 !important;
+            color: #ffffff !important;
+            border-color: #1e3a8a !important;
+            box-shadow: 0 4px 12px rgba(29, 78, 216, 0.35);
+        }
+        .btn-dn-active {
+            background-color: #1d4ed8 !important;
+            color: #ffffff !important;
+            border-color: #facc15 !important;
+            border-width: 3px !important;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 14px rgba(29, 78, 216, 0.35);
+        }
+    </style>
+</head>
+<body class="bg-slate-100 text-slate-900 antialiased min-h-screen flex flex-col pb-10">
+
+    <!-- High-Contrast Top Header -->
+    <header class="bg-slate-900 text-white border-b-4 border-amber-400 sticky top-0 z-30 shadow-md">
+        <div class="max-w-3xl mx-auto px-4 py-3.5 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-xl bg-amber-400 text-slate-900 flex items-center justify-center shadow font-black text-xl">
+                    <i class="fa-solid fa-wrench"></i>
+                </div>
+                <div>
+                    <h1 class="text-lg sm:text-xl font-black tracking-tight text-white leading-tight">
+                        LẮP MẶT BÍCH CẤP NƯỚC
+                    </h1>
+                    <p class="text-xs sm:text-sm font-medium text-amber-300">
+                        Tra cứu nhanh đồ nghề & Lực siết công trường
+                    </p>
+                </div>
+            </div>
+            <div class="hidden sm:flex items-center gap-1.5 bg-slate-800 px-3 py-1.5 rounded-lg border border-slate-700 text-xs font-bold text-slate-200">
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                Chuẩn PN10 / PN16
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Mobile-First Container -->
+    <main class="max-w-3xl w-full mx-auto px-3.5 sm:px-5 pt-4 space-y-5">
+
+        <!-- ========================================================= -->
+        <!-- BƯỚC 1: CHỌN LOẠI ỐNG, CỠ MẶT BÍCH & BULONG               -->
+        <!-- ========================================================= -->
+        <section class="bg-white rounded-2xl shadow-sm border-2 border-slate-300 overflow-hidden">
+            <div class="bg-slate-900 text-white px-4 py-3 flex items-center gap-2.5">
+                <span class="w-7 h-7 rounded-lg bg-amber-400 text-slate-900 font-black text-base flex items-center justify-center">1</span>
+                <h2 class="text-base sm:text-lg font-extrabold uppercase tracking-wide">CHỌN LOẠI MẶT BÍCH & CỠ ỐNG</h2>
+            </div>
+
+            <div class="p-4 space-y-5">
+                <!-- 1.1 Chọn loại vật liệu mặt bích -->
+                <div>
+                    <label class="block text-sm font-extrabold text-slate-700 uppercase mb-2">
+                        A. Mặt bích làm bằng chất liệu gì?
+                    </label>
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <button type="button" id="mat-METAL" onclick="selectMaterial('METAL')" class="btn-choice-active p-3.5 rounded-xl border-2 border-slate-300 bg-slate-50 text-slate-800 font-extrabold text-sm sm:text-base flex flex-col items-center justify-center gap-1.5 transition text-center min-h-[76px]">
+                            <i class="fa-solid fa-gear text-xl"></i>
+                            <span>Bích Gang / Thép</span>
+                            <span class="text-[11px] font-semibold opacity-85">(PN10 / PN16)</span>
+                        </button>
+                        <button type="button" id="mat-PLASTIC" onclick="selectMaterial('PLASTIC')" class="p-3.5 rounded-xl border-2 border-slate-300 bg-slate-50 text-slate-800 font-extrabold text-sm sm:text-base flex flex-col items-center justify-center gap-1.5 transition text-center min-h-[76px]">
+                            <i class="fa-solid fa-ring text-xl"></i>
+                            <span>Bích Nhựa uPVC / HDPE</span>
+                            <span class="text-[11px] font-semibold opacity-85">(Bích lồng / Bích đúc)</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 1.2 Chọn kích thước ống (DN) dạng lưới nút lớn -->
+                <div>
+                    <div class="flex items-center justify-between mb-2">
+                        <label class="text-sm font-extrabold text-slate-700 uppercase">
+                            B. Chọn đường kính ống (DN):
+                        </label>
+                        <span id="dn-selected-badge" class="px-2.5 py-0.5 rounded-md bg-blue-100 text-blue-900 font-mono font-extrabold text-sm">
+                            Đang chọn: DN100
+                        </span>
+                    </div>
+                    <div id="dn-grid" class="grid grid-cols-3 sm:grid-cols-4 gap-2.5">
+                        <!-- Rendered by JS -->
+                    </div>
+
+                    <!-- Tùy chọn riêng cho DN200 (8 lỗ PN10 vs 12 lỗ PN16) -->
+                    <div id="dn200-variant-box" class="hidden mt-3 bg-amber-50 border-2 border-amber-400 rounded-xl p-3">
+                        <div class="text-xs font-extrabold text-amber-900 uppercase mb-2 flex items-center gap-1.5">
+                            <i class="fa-solid fa-circle-question text-amber-600 text-base"></i>
+                            Đếm xem mặt bích DN200 của bạn có mấy lỗ?
+                        </div>
+                        <div class="grid grid-cols-2 gap-2">
+                            <button type="button" id="dn200-12" onclick="selectDn200Holes(12)" class="btn-choice-active py-2.5 px-3 rounded-lg border-2 border-slate-300 bg-white font-extrabold text-sm">
+                                12 Lỗ (PN16 - Phổ biến)
+                            </button>
+                            <button type="button" id="dn200-8" onclick="selectDn200Holes(8)" class="py-2.5 px-3 rounded-lg border-2 border-slate-300 bg-white font-extrabold text-sm text-slate-800">
+                                8 Lỗ (PN10)
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 1.3 Chọn loại Bulong -->
+                <div>
+                    <label class="block text-sm font-extrabold text-slate-700 uppercase mb-2">
+                        C. Dùng Bulong loại nào?
+                    </label>
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <button type="button" id="bolt-INOX" onclick="selectBoltType('INOX')" class="btn-choice-active p-3.5 rounded-xl border-2 border-slate-300 bg-slate-50 text-slate-800 font-extrabold text-sm sm:text-base flex flex-col items-center justify-center gap-1 transition text-center min-h-[70px]">
+                            <i class="fa-solid fa-shield-halved text-lg"></i>
+                            <span>Bulong Inox (304 / 316)</span>
+                            <span class="text-[11px] font-semibold opacity-85">Chống gỉ sét nước sạch</span>
+                        </button>
+                        <button type="button" id="bolt-GALV" onclick="selectBoltType('GALV')" class="p-3.5 rounded-xl border-2 border-slate-300 bg-slate-50 text-slate-800 font-extrabold text-sm sm:text-base flex flex-col items-center justify-center gap-1 transition text-center min-h-[70px]">
+                            <i class="fa-solid fa-bolt text-lg"></i>
+                            <span>Bulong Thép Mạ Kẽm</span>
+                            <span class="text-[11px] font-semibold opacity-85">Cấp bền 4.8 / 8.8</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- CẢNH BÁO AN TOÀN CÔNG TRƯỜNG (TỰ ĐỘNG HIỂN THỊ)           -->
+        <!-- ========================================================= -->
+        <div id="safety-alerts-box" class="space-y-3">
+            <!-- Dynamic safety cards injected here -->
+        </div>
+
+        <!-- ========================================================= -->
+        <!-- BƯỚC 2: KẾT QUẢ TRỰC QUAN 'CẦN CHUẨN BỊ GÌ?'              -->
+        <!-- ========================================================= -->
+        <section class="bg-white rounded-2xl shadow-sm border-2 border-slate-300 overflow-hidden">
+            <div class="bg-slate-900 text-white px-4 py-3 flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-lg bg-amber-400 text-slate-900 font-black text-base flex items-center justify-center">2</span>
+                    <h2 class="text-base sm:text-lg font-extrabold uppercase tracking-wide">CẦN CHUẨN BỊ ĐỒ NGHỀ GÌ?</h2>
+                </div>
+                <span id="prep-summary-badge" class="bg-blue-600 text-white text-xs font-mono font-extrabold px-2.5 py-1 rounded-md">
+                    DN100 • 8 LỖ
+                </span>
+            </div>
+
+            <div class="p-4 space-y-4">
+                <!-- Danh sách vật tư & đồ nghề to, rõ ràng -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <!-- Thẻ 1: Cỡ Bulong & Chiều dài -->
+                    <div class="bg-blue-50 border-2 border-blue-600 rounded-xl p-3.5 flex items-center gap-3.5">
+                        <div class="w-12 h-12 rounded-xl bg-blue-600 text-white flex items-center justify-center shrink-0 text-xl">
+                            <i class="fa-solid fa-screw"></i>
+                            <i class="fa-solid fa-bolt"></i>
+                        </div>
+                        <div>
+                            <div class="text-xs font-extrabold uppercase text-blue-800">1. Lấy Bulong cỡ:</div>
+                            <div id="res-bolt-dim" class="text-2xl font-black font-mono text-slate-900 leading-tight">M16 × 70mm</div>
+                            <div id="res-bolt-mat-label" class="text-xs font-bold text-blue-900 mt-0.5">Chất liệu: Inox 304</div>
+                        </div>
+                    </div>
+
+                    <!-- Thẻ 2: Cỡ Cờ lê / Đầu khẩu (Tuýp) -->
+                    <div class="bg-amber-50 border-2 border-amber-500 rounded-xl p-3.5 flex items-center gap-3.5">
+                        <div class="w-12 h-12 rounded-xl bg-amber-500 text-slate-900 flex items-center justify-center shrink-0 text-2xl">
+                            <i class="fa-solid fa-wrench"></i>
+                        </div>
+                        <div>
+                            <div class="text-xs font-extrabold uppercase text-amber-900">2. Lấy Cờ lê / Khẩu (Tuýp):</div>
+                            <div id="res-wrench-size" class="text-2xl font-black font-mono text-slate-900 leading-tight">SỐ 24 (24mm)</div>
+                            <div class="text-xs font-bold text-amber-900 mt-0.5">Chuẩn bị 2 cái (1 giữ, 1 siết)</div>
+                        </div>
+                    </div>
+
+                    <!-- Thẻ 3: Số lượng bộ bulong -->
+                    <div class="bg-slate-50 border-2 border-slate-300 rounded-xl p-3.5 flex items-center gap-3.5">
+                        <div class="w-12 h-12 rounded-xl bg-slate-800 text-white flex items-center justify-center shrink-0 text-xl font-black font-mono" id="res-qty-icon">
+                            8
+                        </div>
+                        <div>
+                            <div class="text-xs font-extrabold uppercase text-slate-600">3. Số lượng cần lấy:</div>
+                            <div id="res-qty-main" class="text-lg font-black text-slate-900 leading-tight">8 bộ đầy đủ</div>
+                            <div id="res-qty-detail" class="text-xs font-bold text-slate-700 mt-0.5">8 Bulong + 8 Tán + 16 Long đền</div>
+                        </div>
+                    </div>
+
+                    <!-- Thẻ 4: Gioăng cao su -->
+                    <div class="bg-slate-50 border-2 border-slate-300 rounded-xl p-3.5 flex items-center gap-3.5">
+                        <div class="w-12 h-12 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0 text-2xl">
+                            <i class="fa-regular fa-circle-dot"></i>
+                        </div>
+                        <div>
+                            <div class="text-xs font-extrabold uppercase text-slate-600">4. Gioăng làm kín:</div>
+                            <div id="res-gasket-name" class="text-lg font-black text-slate-900 leading-tight">Gioăng EPDM DN100</div>
+                            <div class="text-xs font-bold text-emerald-800 mt-0.5">Loại cao su nước sạch (dày 3–5mm)</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hình vẽ minh họa Bộ Bulong - Đai ốc - 2 Long đền -->
+                <div class="bg-slate-50 border-2 border-slate-200 rounded-xl p-3">
+                    <div class="text-xs font-extrabold uppercase text-slate-600 text-center mb-1">
+                        Hình minh họa cách lắp 1 bộ Bulong chuẩn (Đủ 2 long đền phẳng)
+                    </div>
+                    <svg id="bolt-assembly-svg" viewBox="0 0 460 135" class="w-full max-w-md mx-auto h-auto select-none">
+                        <!-- Rendered dynamically via JS -->
+                    </svg>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- BƯỚC 3: LỰC SIẾT & SƠ ĐỒ ĐÈN LED CHỈ THỨ TỰ SIẾT          -->
+        <!-- ========================================================= -->
+        <section class="bg-white rounded-2xl shadow-sm border-2 border-slate-300 overflow-hidden">
+            <div class="bg-slate-900 text-white px-4 py-3 flex items-center gap-2.5">
+                <span class="w-7 h-7 rounded-lg bg-amber-400 text-slate-900 font-black text-base flex items-center justify-center">3</span>
+                <h2 class="text-base sm:text-lg font-extrabold uppercase tracking-wide">LỰC SIẾT & THỨ TỰ SIẾT CHUẨN</h2>
+            </div>
+
+            <div class="p-4 space-y-5">
+                <!-- Hộp hiển thị Lực Siết Chính (100%) cực to -->
+                <div class="bg-gradient-to-r from-blue-900 to-blue-800 text-white rounded-2xl p-4 sm:p-5 border-2 border-blue-950 shadow-inner">
+                    <div class="text-center">
+                        <div class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-amber-300 mb-1">
+                            CÀI ĐẶT CẦN SIẾT LỰC TỐI ĐA (100% LỰC)
+                        </div>
+                        <div class="flex flex-wrap items-center justify-center gap-4 sm:gap-8 my-2">
+                            <!-- N.m -->
+                            <div class="bg-white/10 backdrop-blur px-5 py-2.5 rounded-xl border border-white/25">
+                                <span id="torque-final-nm" class="text-4xl sm:text-5xl font-black font-mono text-white">75</span>
+                                <span class="text-xl sm:text-2xl font-extrabold text-amber-300 ml-1">N.m</span>
+                            </div>
+                            <!-- kgf.m -->
+                            <div class="bg-white/10 backdrop-blur px-5 py-2.5 rounded-xl border border-white/25">
+                                <span id="torque-final-kgf" class="text-4xl sm:text-5xl font-black font-mono text-white">7.6</span>
+                                <span class="text-xl sm:text-2xl font-extrabold text-emerald-300 ml-1">kgf.m</span>
+                            </div>
+                        </div>
+                        <p class="text-xs sm:text-sm text-blue-100 font-medium mt-1">
+                            * Đừng siết 1 phát ăn ngay! Hãy chia làm <strong>3 lượt siết</strong> dưới đây để gioăng ép đều, không xì nước:
+                        </p>
+                    </div>
+
+                    <!-- 3 Bước Siết Đơn Giản -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 mt-4 text-slate-900">
+                        <!-- Lượt 1 -->
+                        <div class="bg-white rounded-xl p-3 border-2 border-blue-300">
+                            <div class="flex items-center justify-between mb-1">
+                                <span class="px-2 py-0.5 rounded bg-slate-200 text-slate-800 text-xs font-black uppercase">Lượt 1: Gá đều</span>
+                                <span class="text-xs font-bold text-slate-500">30% lực</span>
+                            </div>
+                            <div class="text-xl font-black font-mono text-blue-800">
+                                <span id="step1-nm">25</span> N.m <span class="text-sm font-bold text-slate-600">(<span id="step1-kgf">2.5</span> kgf.m)</span>
+                            </div>
+                            <div class="text-xs font-bold text-slate-700 mt-1">Siết chéo đối xứng theo hình sao</div>
+                        </div>
+
+                        <!-- Lượt 2 -->
+                        <div class="bg-white rounded-xl p-3 border-2 border-blue-300">
+                            <div class="flex items-center justify-between mb-1">
+                                <span class="px-2 py-0.5 rounded bg-amber-200 text-amber-950 text-xs font-black uppercase">Lượt 2: Siết chặt</span>
+                                <span class="text-xs font-bold text-slate-500">70% lực</span>
+                            </div>
+                            <div class="text-xl font-black font-mono text-blue-800">
+                                <span id="step2-nm">55</span> N.m <span class="text-sm font-bold text-slate-600">(<span id="step2-kgf">5.6</span> kgf.m)</span>
+                            </div>
+                            <div class="text-xs font-bold text-slate-700 mt-1">Tiếp tục siết chéo đối xứng</div>
+                        </div>
+
+                        <!-- Lượt 3 -->
+                        <div class="bg-amber-300 rounded-xl p-3 border-2 border-amber-500">
+                            <div class="flex items-center justify-between mb-1">
+                                <span class="px-2 py-0.5 rounded bg-slate-900 text-amber-300 text-xs font-black uppercase">Lượt 3: Đủ lực</span>
+                                <span class="text-xs font-black text-slate-900">100% lực</span>
+                            </div>
+                            <div class="text-xl font-black font-mono text-slate-950">
+                                <span id="step3-nm">75</span> N.m <span class="text-sm font-bold text-slate-800">(<span id="step3-kgf">7.6</span> kgf.m)</span>
+                            </div>
+                            <div class="text-xs font-extrabold text-slate-900 mt-1">Siết chéo xong rà lại 1 vòng tròn</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SƠ ĐỒ MẶT BÍCH & ĐÈN LED HƯỚNG DẪN THỨ TỰ SIẾT -->
+                <div class="bg-slate-50 border-2 border-slate-300 rounded-2xl p-4">
+                    <div class="text-center mb-3">
+                        <h3 class="text-base sm:text-lg font-black text-slate-900 uppercase">
+                            SƠ ĐỒ THỨ TỰ SIẾT ỐC (HÌNH NGÔI SAO)
+                        </h3>
+                        <p class="text-xs sm:text-sm font-semibold text-slate-600">
+                            Bấm nút bên dưới để đèn LED chỉ từng con ốc cần siết theo thứ tự 1 → 2 → 3...
+                        </p>
+                    </div>
+
+                    <!-- SVG Mặt bích trực quan -->
+                    <div class="flex flex-col items-center">
+                        <div class="w-full max-w-[340px] bg-white rounded-2xl border-2 border-slate-200 p-2 shadow-inner">
+                            <svg id="flange-visual-svg" viewBox="0 0 360 360" class="w-full h-auto select-none">
+                                <!-- Rendered dynamically via JS -->
+                            </svg>
+                        </div>
+
+                        <!-- Thanh trạng thái LED to rõ -->
+                        <div id="led-status-banner" class="mt-3 w-full max-w-md py-2.5 px-4 rounded-xl bg-slate-800 text-white text-center font-extrabold text-sm sm:text-base shadow">
+                            Bấm nút bên dưới để xem thứ tự siết từng con ốc
+                        </div>
+
+                        <!-- Nút điều khiển mô phỏng lớn cho công nhân dễ bấm -->
+                        <div class="grid grid-cols-3 gap-2.5 w-full max-w-md mt-3">
+                            <button type="button" id="btn-auto-play" onclick="toggleAutoPlay()" class="col-span-1 py-3.5 px-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white font-extrabold text-xs sm:text-sm shadow flex flex-col items-center justify-center gap-1 transition">
+                                <i id="auto-play-icon" class="fa-solid fa-play text-lg"></i>
+                                <span id="auto-play-text">Chạy tự động</span>
+                            </button>
+
+                            <button type="button" id="btn-next-bolt" onclick="stepNextBolt()" class="col-span-1 py-3.5 px-2 rounded-xl bg-blue-600 hover:bg-blue-700 active:scale-95 text-white font-extrabold text-xs sm:text-sm shadow flex flex-col items-center justify-center gap-1 transition">
+                                <i class="fa-solid fa-forward-step text-lg"></i>
+                                <span>Ốc tiếp theo</span>
+                            </button>
+
+                            <button type="button" onclick="resetLedSimulation()" class="col-span-1 py-3.5 px-2 rounded-xl bg-slate-600 hover:bg-slate-700 active:scale-95 text-white font-extrabold text-xs sm:text-sm shadow flex flex-col items-center justify-center gap-1 transition">
+                                <i class="fa-solid fa-rotate-left text-lg"></i>
+                                <span>Làm lại từ đầu</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Mẹo thi công ngắn gọn, dễ nhớ -->
+                    <div class="mt-4 bg-white rounded-xl p-3.5 border border-slate-300 space-y-2">
+                        <div class="text-xs sm:text-sm font-black uppercase text-slate-800 flex items-center gap-1.5">
+                            <i class="fa-solid fa-hard-hat text-amber-500 text-base"></i>
+                            3 Quy tắc vàng khi lắp mặt bích ngoài công trường:
+                        </div>
+                        <ul class="text-xs sm:text-sm font-semibold text-slate-700 space-y-1.5 pl-4 list-disc">
+                            <li><strong>Không dùng bulong để kéo 2 mặt bích lại gần nhau:</strong> Phải kê kích cho 2 mặt bích song song, khít gioăng rồi mới xỏ bulong.</li>
+                            <li><strong>Râu ren dư chuẩn:</strong> Sau khi siết xong, đầu bulong phải lòi ra khỏi đai ốc từ <strong>2 đến 3 vòng ren</strong>.</li>
+                            <li><strong>Kiểm tra khe hở:</strong> Nhìn xung quanh chu vi 2 mặt bích phải đều nhau, không bị bên khít bên hở.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        /**
+         * 1. DỮ LIỆU CHUẨN NGÀNH CẤP NƯỚC VIỆT NAM (BS EN 1092-2 PN10/PN16)
+         */
+        const FLANGE_DATA = {
+            50:  { dn: 50,  od: 165, pcd: 125, holes: 4,  bolt: "M16", wrench: 24, lenMetal: 65,  lenPlastic: 75,  dMm: 16, As: 157 },
+            65:  { dn: 65,  od: 185, pcd: 145, holes: 4,  bolt: "M16", wrench: 24, lenMetal: 65,  lenPlastic: 75,  dMm: 16, As: 157 },
+            80:  { dn: 80,  od: 200, pcd: 160, holes: 8,  bolt: "M16", wrench: 24, lenMetal: 70,  lenPlastic: 80,  dMm: 16, As: 157 },
+            100: { dn: 100, od: 220, pcd: 180, holes: 8,  bolt: "M16", wrench: 24, lenMetal: 70,  lenPlastic: 80,  dMm: 16, As: 157 },
+            125: { dn: 125, od: 250, pcd: 210, holes: 8,  bolt: "M16", wrench: 24, lenMetal: 75,  lenPlastic: 85,  dMm: 16, As: 157 },
+            150: { dn: 150, od: 285, pcd: 240, holes: 8,  bolt: "M20", wrench: 30, lenMetal: 80,  lenPlastic: 95,  dMm: 20, As: 245 },
+            200: { dn: 200, od: 340, pcd: 295, holes: 12, bolt: "M20", wrench: 30, lenMetal: 85,  lenPlastic: 100, dMm: 20, As: 245 },
+            250: { dn: 250, od: 405, pcd: 355, holes: 12, bolt: "M24", wrench: 36, lenMetal: 95,  lenPlastic: 110, dMm: 24, As: 353 },
+            300: { dn: 300, od: 460, pcd: 410, holes: 12, bolt: "M24", wrench: 36, lenMetal: 100, lenPlastic: 115, dMm: 24, As: 353 },
+            400: { dn: 400, od: 580, pcd: 525, holes: 16, bolt: "M27", wrench: 41, lenMetal: 115, lenPlastic: 130, dMm: 27, As: 459 },
+            500: { dn: 500, od: 715, pcd: 650, holes: 20, bolt: "M30", wrench: 46, lenMetal: 130, lenPlastic: 145, dMm: 30, As: 561 },
+            600: { dn: 600, od: 840, pcd: 770, holes: 20, bolt: "M33", wrench: 50, lenMetal: 140, lenPlastic: 160, dMm: 33, As: 694 }
+        };
+
+        const DN_LIST = [50, 65, 80, 100, 125, 150, 200, 250, 300, 400, 500, 600];
+
+        // Trạng thái hiện tại của ứng dụng
+        let state = {
+            material: 'METAL',   // 'METAL' | 'PLASTIC'
+            dn: 100,             // Mặc định DN100
+            dn200Holes: 12,      // 12 (PN16) hoặc 8 (PN10)
+            boltType: 'INOX',    // 'INOX' | 'GALV'
+            sequence: [],        // Thứ tự siết [1, 5, 3, 7...]
+            currentStep: 0,      // 0 = chưa chạy, 1..N = con ốc đang sáng đèn
+            autoTimer: null
+        };
+
+        /**
+         * 2. KHỞI TẠO GIAO DIỆN
+         */
+        window.onload = function() {
+            renderDnButtons();
+            updateAll();
+        };
+
+        function renderDnButtons() {
+            const grid = document.getElementById('dn-grid');
+            grid.innerHTML = '';
+
+            DN_LIST.forEach(dn => {
+                const isSelected = (dn === state.dn);
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.onclick = () => selectDn(dn);
+                btn.className = `py-3 px-2 rounded-xl border-2 font-mono font-black text-base sm:text-lg transition flex flex-col items-center justify-center ${
+                    isSelected 
+                    ? 'btn-dn-active' 
+                    : 'bg-slate-50 border-slate-300 text-slate-900 hover:bg-blue-50'
+                }`;
+                btn.innerHTML = `
+                    <span>DN${dn}</span>
+                    <span class="text-[11px] font-sans font-bold ${isSelected ? 'text-amber-300' : 'text-slate-500'}">Ø${dn}mm</span>
+                `;
+                grid.appendChild(btn);
+            });
+        }
+
+        function selectMaterial(mat) {
+            state.material = mat;
+            document.getElementById('mat-METAL').classList.toggle('btn-choice-active', mat === 'METAL');
+            document.getElementById('mat-PLASTIC').classList.toggle('btn-choice-active', mat === 'PLASTIC');
+            updateAll();
+        }
+
+        function selectDn(dn) {
+            state.dn = dn;
+            renderDnButtons();
+            
+            // Hiện bảng chọn số lỗ nếu là DN200
+            const dn200Box = document.getElementById('dn200-variant-box');
+            if (dn === 200) {
+                dn200Box.classList.remove('hidden');
+            } else {
+                dn200Box.classList.add('hidden');
+            }
+
+            document.getElementById('dn-selected-badge').textContent = `Đang chọn: DN${dn}`;
+            updateAll();
+        }
+
+        function selectDn200Holes(holes) {
+            state.dn200Holes = holes;
+            document.getElementById('dn200-12').classList.toggle('btn-choice-active', holes === 12);
+            document.getElementById('dn200-8').classList.toggle('btn-choice-active', holes === 8);
+            updateAll();
+        }
+
+        function selectBoltType(bType) {
+            state.boltType = bType;
+            document.getElementById('bolt-INOX').classList.toggle('btn-choice-active', bType === 'INOX');
+            document.getElementById('bolt-GALV').classList.toggle('btn-choice-active', bType === 'GALV');
+            updateAll();
+        }
+
+        /**
+         * 3. TÍNH TOÁN THÔNG SỐ & LỰC SIẾT THỰC TẾ CÔNG TRƯỜNG
+         */
+        function updateAll() {
+            resetLedSimulation();
+
+            const spec = FLANGE_DATA[state.dn];
+            const holeCount = (state.dn === 200) ? state.dn200Holes : spec.holes;
+            const boltLength = (state.material === 'PLASTIC') ? spec.lenPlastic : spec.lenMetal;
+            const isInox = (state.boltType === 'INOX');
+            const isPlastic = (state.material === 'PLASTIC');
+
+            // Cập nhật thẻ Cần Chuẩn Bị Gì
+            document.getElementById('prep-summary-badge').textContent = `DN${state.dn} • ${holeCount} LỖ`;
+            document.getElementById('res-bolt-dim').textContent = `${spec.bolt} × ${boltLength}mm`;
+            document.getElementById('res-bolt-mat-label').textContent = isInox 
+                ? 'Chất liệu: Inox 304 / 316 (Bôi mỡ chống kẹt)' 
+                : 'Chất liệu: Thép mạ kẽm (Cấp bền 4.8 / 8.8)';
+
+            document.getElementById('res-wrench-size').textContent = `SỐ ${spec.wrench} (${spec.wrench}mm)`;
+            document.getElementById('res-qty-icon').textContent = holeCount;
+            document.getElementById('res-qty-main').textContent = `${holeCount} bộ đầy đủ`;
+            document.getElementById('res-qty-detail').textContent = `${holeCount} Bulong + ${holeCount} Tán + ${holeCount * 2} Long đền`;
+            document.getElementById('res-gasket-name').textContent = `Gioăng EPDM DN${state.dn}`;
+
+            // Tính toán lực siết chuẩn thực tế cho gioăng cao su EPDM ngành cấp nước:
+            // - Bulong Inox 304 (giới hạn chảy ~450 MPa, bôi mỡ K = 0.14) hoặc Thép mạ kẽm (K = 0.18)
+            // - Bích Gang/Thép với gioăng EPDM: dùng tải tối ưu ~42% để ép kín gioăng mà không phòi gioăng (ví dụ M16 ≈ 75 N.m)
+            // - Bích Nhựa uPVC/HDPE: giảm lực xuống ~28% để bảo vệ tai bích nhựa không nứt vỡ (ví dụ M16 ≈ 50 N.m)
+            const yieldStrength = isInox ? 450 : 480; // MPa thực tế an toàn cho cả hàng 4.8 và 8.8
+            const kFactor = isInox ? 0.14 : 0.18;
+            const targetRatio = isPlastic ? 0.28 : 0.42;
+
+            const preloadN = yieldStrength * spec.As * targetRatio;
+            let torqueNm = kFactor * (spec.dMm / 1000) * preloadN;
+
+            // Làm tròn bội số 5 N.m cho công nhân dễ chỉnh trên cần siết lực
+            torqueNm = Math.max(20, Math.round(torqueNm / 5) * 5);
+            const torqueKgf = (torqueNm / 9.80665).toFixed(1);
+
+            // Chia 3 bước siết: Bước 1 (30%), Bước 2 (70%), Bước 3 (100%)
+            const step1Nm = Math.max(10, Math.round((torqueNm * 0.30) / 5) * 5);
+            const step2Nm = Math.max(15, Math.round((torqueNm * 0.70) / 5) * 5);
+
+            document.getElementById('torque-final-nm').textContent = torqueNm;
+            document.getElementById('torque-final-kgf').textContent = torqueKgf;
+
+            document.getElementById('step1-nm').textContent = step1Nm;
+            document.getElementById('step1-kgf').textContent = (step1Nm / 9.80665).toFixed(1);
+
+            document.getElementById('step2-nm').textContent = step2Nm;
+            document.getElementById('step2-kgf').textContent = (step2Nm / 9.80665).toFixed(1);
+
+            document.getElementById('step3-nm').textContent = torqueNm;
+            document.getElementById('step3-kgf').textContent = torqueKgf;
+
+            // Hiển thị cảnh báo an toàn công trường
+            renderSafetyAlerts(isInox, isPlastic);
+
+            // Vẽ hình minh họa bộ bulong
+            renderBoltAssemblySVG(spec.bolt, boltLength, spec.wrench, isInox);
+
+            // Tạo thứ tự siết hình ngôi sao & vẽ SVG mặt bích
+            state.sequence = generateStarSequence(holeCount);
+            renderFlangeSVG(spec, holeCount, state.sequence, isPlastic);
+        }
+
+        /**
+         * 4. HIỂN THỊ CẢNH BÁO AN TOÀN CÔNG TRƯỜNG
+         */
+        function renderSafetyAlerts(isInox, isPlastic) {
+            const box = document.getElementById('safety-alerts-box');
+            box.innerHTML = '';
+
+            if (isInox) {
+                box.innerHTML += `
+                    <div class="bg-amber-100 border-2 border-amber-500 rounded-2xl p-4 shadow-sm flex items-start gap-3.5">
+                        <div class="w-10 h-10 rounded-xl bg-amber-500 text-slate-950 flex items-center justify-center shrink-0 text-xl font-black">
+                            <i class="fa-solid fa-triangle-exclamation"></i>
+                        </div>
+                        <div class="text-sm sm:text-base text-slate-950 leading-snug">
+                            <div class="font-black uppercase text-amber-950 mb-0.5">LƯU Ý QUAN TRỌNG KHI DÙNG BULONG INOX:</div>
+                            <p class="font-bold">BẮT BUỘC bôi mỡ chống kẹt (mỡ bò / mỡ đồng) vào ren trước khi vặn, nếu không Inox rất dễ bị cháy ren, kẹt cứng không tháo ra được!</p>
+                        </div>
+                    </div>
+                `;
+            }
+
+            if (isPlastic) {
+                box.innerHTML += `
+                    <div class="bg-red-100 border-2 border-red-600 rounded-2xl p-4 shadow-sm flex items-start gap-3.5">
+                        <div class="w-10 h-10 rounded-xl bg-red-600 text-white flex items-center justify-center shrink-0 text-xl font-black">
+                            <i class="fa-solid fa-hand"></i>
+                        </div>
+                        <div class="text-sm sm:text-base text-red-950 leading-snug">
+                            <div class="font-black uppercase text-red-800 mb-0.5">CẢNH BÁO MẶT BÍCH NHỰA (uPVC / HDPE):</div>
+                            <p class="font-bold">Không siết quá lực quy định kẻo nứt tai bích nhựa. Phải lót đủ 2 long đền phẳng ở cả 2 đầu!</p>
+                        </div>
+                    </div>
+                `;
+            }
+        }
+
+        /**
+         * 5. VẼ HÌNH MINH HỌA BỘ BULONG - ĐAI ỐC - 2 LONG ĐỀN
+         */
+        function renderBoltAssemblySVG(boltSize, lengthMm, wrenchSize, isInox) {
+            const svg = document.getElementById('bolt-assembly-svg');
+            const metalFill = isInox ? '#cbd5e1' : '#94a3b8';
+            const metalStroke = '#334155';
+
+            svg.innerHTML = `
+                <!-- Kích thước chiều dài phía trên -->
+                <line x1="78" y1="22" x2="365" y2="22" stroke="#1d4ed8" stroke-width="2" />
+                <line x1="78" y1="15" x2="78" y2="29" stroke="#1d4ed8" stroke-width="2" />
+                <line x1="365" y1="15" x2="365" y2="29" stroke="#1d4ed8" stroke-width="2" />
+                <rect x="155" y="9" width="132" height="22" rx="6" fill="#dbeafe" />
+                <text x="221" y="24" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="800" font-size="13" fill="#1e3a8a">
+                    ${boltSize} × ${lengthMm}mm
+                </text>
+
+                <!-- 2 Mặt bích mô phỏng ở giữa -->
+                <rect x="135" y="42" width="44" height="58" rx="4" fill="#64748b" stroke="#1e293b" stroke-width="2" />
+                <!-- Gioăng cao su màu đen ở giữa 2 bích -->
+                <rect x="179" y="45" width="10" height="52" fill="#0f172a" />
+                <rect x="189" y="42" width="44" height="58" rx="4" fill="#64748b" stroke="#1e293b" stroke-width="2" />
+
+                <!-- Đầu Bulong (Bên trái) -->
+                <rect x="52" y="51" width="26" height="40" rx="3" fill="${metalFill}" stroke="${metalStroke}" stroke-width="2.5" />
+                <line x1="52" y1="61" x2="78" y2="61" stroke="${metalStroke}" stroke-width="2" />
+                <line x1="52" y1="81" x2="78" y2="81" stroke="${metalStroke}" stroke-width="2" />
+
+                <!-- Long đền 1 (Sát đầu bulong) -->
+                <rect x="125" y="47" width="8" height="48" rx="2" fill="#facc15" stroke="#854d0e" stroke-width="2" />
+
+                <!-- Thân Bulong xuyên qua -->
+                <rect x="78" y="61" width="47" height="20" fill="${metalFill}" stroke="${metalStroke}" stroke-width="2" />
+                <rect x="233" y="61" width="132" height="20" rx="2" fill="${metalFill}" stroke="${metalStroke}" stroke-width="2" />
+                <!-- Các vạch ren -->
+                <line x1="250" y1="61" x2="245" y2="81" stroke="#475569" stroke-width="1.8" />
+                <line x1="262" y1="61" x2="257" y2="81" stroke="#475569" stroke-width="1.8" />
+                <line x1="315" y1="61" x2="310" y2="81" stroke="#475569" stroke-width="1.8" />
+                <line x1="327" y1="61" x2="322" y2="81" stroke="#475569" stroke-width="1.8" />
+                <line x1="339" y1="61" x2="334" y2="81" stroke="#475569" stroke-width="1.8" />
+                <line x1="351" y1="61" x2="346" y2="81" stroke="#475569" stroke-width="1.8" />
+
+                <!-- Long đền 2 (Sát đai ốc bên phải) -->
+                <rect x="235" y="47" width="8" height="48" rx="2" fill="#facc15" stroke="#854d0e" stroke-width="2" />
+
+                <!-- Đai ốc / Tán (Bên phải) -->
+                <rect x="245" y="51" width="28" height="40" rx="3" fill="${metalFill}" stroke="${metalStroke}" stroke-width="2.5" />
+                <line x1="245" y1="61" x2="273" y2="61" stroke="${metalStroke}" stroke-width="2" />
+                <line x1="245" y1="81" x2="273" y2="81" stroke="${metalStroke}" stroke-width="2" />
+
+                <!-- Chú thích bên dưới -->
+                <text x="65" y="118" text-anchor="middle" font-family="Inter, sans-serif" font-weight="800" font-size="11" fill="#1e293b">Khẩu ${wrenchSize}</text>
+                <text x="130" y="128" text-anchor="middle" font-family="Inter, sans-serif" font-weight="800" font-size="11" fill="#854d0e">Long đền 1</text>
+                <text x="184" y="118" text-anchor="middle" font-family="Inter, sans-serif" font-weight="800" font-size="11" fill="#0f172a">Gioăng</text>
+                <text x="239" y="128" text-anchor="middle" font-family="Inter, sans-serif" font-weight="800" font-size="11" fill="#854d0e">Long đền 2</text>
+                <text x="325" y="118" text-anchor="middle" font-family="Inter, sans-serif" font-weight="800" font-size="11" fill="#15803d">Dư 2-3 ren</text>
+            `;
+        }
+
+        /**
+         * 6. THUẬT TOÁN THỨ TỰ SIẾT HÌNH NGÔI SAO ĐỐI XỨNG
+         */
+        function generateStarSequence(n) {
+            if (n <= 4) {
+                return [1, 3, 2, 4].slice(0, n);
+            }
+            if (n % 4 === 0) {
+                const visited = new Set();
+                const seq = [];
+                const half = n / 2;
+                const quarter = n / 4;
+
+                const addPair = (idx1Based) => {
+                    const b1 = ((idx1Based - 1) % n) + 1;
+                    const b2 = ((b1 - 1 + half) % n) + 1;
+                    if (!visited.has(b1)) { visited.add(b1); seq.push(b1); }
+                    if (!visited.has(b2)) { visited.add(b2); seq.push(b2); }
+                };
+
+                addPair(1);
+                addPair(1 + quarter);
+
+                let step = quarter;
+                while (seq.length < n) {
+                    const nextStep = Math.max(1, Math.floor(step / 2));
+                    for (let offset = nextStep; offset < half; offset += step) {
+                        addPair(1 + offset);
+                        if (1 + quarter + offset <= half) {
+                            addPair(1 + quarter + offset);
+                        }
+                    }
+                    if (nextStep === 1) {
+                        for (let i = 1; i <= half; i++) {
+                            addPair(i);
+                        }
+                    }
+                    step = nextStep;
+                }
+                return seq;
+            }
+            const seq = [];
+            for (let i = 1; i <= n; i++) seq.push(i);
+            return seq;
+        }
+
+        /**
+         * 7. VẼ MẶT BÍCH 2D/3D TRỰC QUAN & ĐÁNH SỐ THỨ TỰ SIẾT
+         */
+        function renderFlangeSVG(spec, holeCount, sequence, isPlastic) {
+            const svg = document.getElementById('flange-visual-svg');
+            const cx = 180, cy = 180;
+            const outerR = 156;
+            const pcdR = 122;
+            const gasketR = 92;
+            const boreR = 72;
+
+            // Ánh xạ vị trí vật lý (1..N theo chiều kim đồng hồ từ đỉnh 12h) -> Số thứ tự siết (1..N)
+            const orderAtPosition = {};
+            sequence.forEach((physPos, stepIdx) => {
+                orderAtPosition[physPos] = stepIdx + 1;
+            });
+
+            const boltRadius = holeCount >= 20 ? 12.5 : (holeCount >= 16 ? 14 : 16.5);
+            const textSize = holeCount >= 20 ? 11.5 : (holeCount >= 16 ? 13 : 15);
+
+            // Màu mặt bích theo chất liệu (Xanh dương đậm cho nhựa HDPE/uPVC, Xám thép cho Gang/Thép)
+            const flangeFill = isPlastic ? '#bae6fd' : '#cbd5e1';
+            const flangeStroke = isPlastic ? '#0284c7' : '#334155';
+
+            let html = `
+                <!-- Bóng đổ tạo chiều sâu 3D nhẹ -->
+                <circle cx="${cx + 3}" cy="${cy + 5}" r="${outerR}" fill="#94a3b8" opacity="0.45" />
+                
+                <!-- Vành ngoài mặt bích -->
+                <circle cx="${cx}" cy="${cy}" r="${outerR}" fill="${flangeFill}" stroke="${flangeStroke}" stroke-width="3" />
+
+                <!-- Đường vòng tâm lỗ PCD -->
+                <circle cx="${cx}" cy="${cy}" r="${pcdR}" fill="none" stroke="#1d4ed8" stroke-width="1.5" stroke-dasharray="5 5" />
+
+                <!-- Gioăng cao su đen -->
+                <circle cx="${cx}" cy="${cy}" r="${gasketR}" fill="#1e293b" stroke="#0f172a" stroke-width="2" />
+
+                <!-- Lòng ống cấp nước -->
+                <circle cx="${cx}" cy="${cy}" r="${boreR}" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2.5" />
+
+                <!-- Thông số ở tâm ống -->
+                <text x="${cx}" y="${cy - 12}" text-anchor="middle" font-family="Inter, sans-serif" font-weight="900" font-size="20" fill="#1e3a8a">DN${spec.dn}</text>
+                <text x="${cx}" y="${cy + 7}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="800" font-size="12" fill="#0f172a">${holeCount} lỗ ${spec.bolt}</text>
+                <text x="${cx}" y="${cy + 23}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="700" font-size="10.5" fill="#1d4ed8">Tâm PCD: ${spec.pcd}mm</text>
+
+                <!-- Đường chéo chữ thập gợi ý 4 ốc đầu tiên -->
+                <line x1="${cx}" y1="${cy - pcdR}" x2="${cx}" y2="${cy + pcdR}" stroke="#dc2626" stroke-width="1.2" stroke-dasharray="3 3" opacity="0.45" />
+                <line x1="${cx - pcdR}" y1="${cy}" x2="${cx + pcdR}" y2="${cy}" stroke="#dc2626" stroke-width="1.2" stroke-dasharray="3 3" opacity="0.45" />
+            `;
+
+            // Vẽ từng con ốc theo thứ tự
+            for (let pos = 1; pos <= holeCount; pos++) {
+                const angle = ((pos - 1) * (360 / holeCount) - 90) * (Math.PI / 180);
+                const bx = cx + pcdR * Math.cos(angle);
+                const by = cy + pcdR * Math.sin(angle);
+                const stepNum = orderAtPosition[pos];
+
+                // 4 con đầu tiên tô màu xanh đậm để dễ nhận biết trục chính
+                const defaultFill = (stepNum <= 4) ? '#1d4ed8' : '#334155';
+
+                html += `
+                    <g id="led-bolt-${stepNum}">
+                        <circle cx="${bx.toFixed(1)}" cy="${by.toFixed(1)}" r="${boltRadius}" fill="${defaultFill}" stroke="#ffffff" stroke-width="2.5" />
+                        <text x="${bx.toFixed(1)}" y="${(by + textSize * 0.36).toFixed(1)}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="800" font-size="${textSize}" fill="#ffffff">${stepNum}</text>
+                    </g>
+                `;
+            }
+
+            svg.innerHTML = html;
+        }
+
+        /**
+         * 8. ĐIỀU KHIỂN ĐÈN LED MÔ PHỎNG TỪNG CON ỐC
+         */
+        function highlightBoltStep(stepNum) {
+            const total = state.sequence.length;
+
+            // Cập nhật màu tất cả các ốc:
+            // - Đã siết (< stepNum): Màu xanh lá (#16a34a)
+            // - Đang siết (=== stepNum): Màu đỏ sáng + nhấp nháy LED (#dc2626)
+            // - Chưa siết (> stepNum): Màu xám nhạt (#64748b)
+            for (let s = 1; s <= total; s++) {
+                const grp = document.getElementById(`led-bolt-${s}`);
+                if (!grp) continue;
+                const circle = grp.querySelector('circle');
+                grp.classList.remove('led-active');
+
+                if (s < stepNum) {
+                    circle.setAttribute('fill', '#16a34a');
+                    circle.setAttribute('stroke', '#bbf7d0');
+                } else if (s === stepNum) {
+                    circle.setAttribute('fill', '#dc2626');
+                    circle.setAttribute('stroke', '#facc15');
+                    void grp.offsetWidth;
+                    grp.classList.add('led-active');
+                } else {
+                    circle.setAttribute('fill', '#64748b');
+                    circle.setAttribute('stroke', '#ffffff');
+                }
+            }
+
+            const banner = document.getElementById('led-status-banner');
+            if (stepNum >= 1 && stepNum <= total) {
+                banner.className = 'mt-3 w-full max-w-md py-3 px-4 rounded-xl bg-red-600 text-white text-center font-black text-base sm:text-lg shadow-md';
+                banner.innerHTML = `<i class="fa-solid fa-bolt text-amber-300 mr-1"></i> ĐANG SIẾT CON SỐ <span class="underline text-amber-200 text-xl">${stepNum}</span> / ${total}`;
+            }
+        }
+
+        function stepNextBolt() {
+            stopAutoTimer();
+            const total = state.sequence.length;
+            state.currentStep++;
+
+            if (state.currentStep > total) {
+                // Hoàn thành 1 vòng
+                for (let s = 1; s <= total; s++) {
+                    const grp = document.getElementById(`led-bolt-${s}`);
+                    if (grp) {
+                        grp.classList.remove('led-active');
+                        grp.querySelector('circle').setAttribute('fill', '#16a34a');
+                    }
+                }
+                const banner = document.getElementById('led-status-banner');
+                banner.className = 'mt-3 w-full max-w-md py-3 px-4 rounded-xl bg-emerald-600 text-white text-center font-black text-base shadow';
+                banner.innerHTML = `<i class="fa-solid fa-circle-check mr-1"></i> XONG 1 LƯỢT! Bấm "Làm lại" để sang lượt mới`;
+                state.currentStep = 0;
+                return;
+            }
+
+            highlightBoltStep(state.currentStep);
+        }
+
+        function toggleAutoPlay() {
+            if (state.autoTimer) {
+                stopAutoTimer();
+                return;
+            }
+
+            const btn = document.getElementById('btn-auto-play');
+            const icon = document.getElementById('auto-play-icon');
+            const text = document.getElementById('auto-play-text');
+
+            btn.classList.remove('bg-emerald-600', 'hover:bg-emerald-700');
+            btn.classList.add('bg-red-600', 'hover:bg-red-700');
+            icon.className = 'fa-solid fa-pause text-lg';
+            text.textContent = 'Tạm dừng';
+
+            if (state.currentStep >= state.sequence.length) {
+                state.currentStep = 0;
+            }
+
+            const tick = () => {
+                state.currentStep++;
+                if (state.currentStep > state.sequence.length) {
+                    stopAutoTimer();
+                    for (let s = 1; s <= state.sequence.length; s++) {
+                        const grp = document.getElementById(`led-bolt-${s}`);
+                        if (grp) {
+                            grp.classList.remove('led-active');
+                            grp.querySelector('circle').setAttribute('fill', '#16a34a');
+                        }
+                    }
+                    const banner = document.getElementById('led-status-banner');
+                    banner.className = 'mt-3 w-full max-w-md py-3 px-4 rounded-xl bg-emerald-600 text-white text-center font-black text-base shadow';
+                    banner.innerHTML = `<i class="fa-solid fa-circle-check mr-1"></i> ĐÃ SIẾT XONG TOÀN BỘ ${state.sequence.length} CON ỐC!`;
+                    state.currentStep = 0;
+                    return;
+                }
+                highlightBoltStep(state.currentStep);
+            };
+
+            tick();
+            state.autoTimer = setInterval(tick, 1100);
+        }
+
+        function stopAutoTimer() {
+            if (state.autoTimer) {
+                clearInterval(state.autoTimer);
+                state.autoTimer = null;
+            }
+            const btn = document.getElementById('btn-auto-play');
+            const icon = document.getElementById('auto-play-icon');
+            const text = document.getElementById('auto-play-text');
+            if (btn) {
+                btn.classList.remove('bg-red-600', 'hover:bg-red-700');
+                btn.classList.add('bg-emerald-600', 'hover:bg-emerald-700');
+                icon.className = 'fa-solid fa-play text-lg';
+                text.textContent = 'Chạy tự động';
+            }
+        }
+
+        function resetLedSimulation() {
+            stopAutoTimer();
+            state.currentStep = 0;
+            const total = state.sequence.length;
+            for (let s = 1; s <= total; s++) {
+                const grp = document.getElementById(`led-bolt-${s}`);
+                if (grp) {
+                    grp.classList.remove('led-active');
+                    grp.querySelector('circle').setAttribute('fill', s <= 4 ? '#1d4ed8' : '#334155');
+                    grp.querySelector('circle').setAttribute('stroke', '#ffffff');
+                }
+            }
+            const banner = document.getElementById('led-status-banner');
+            if (banner) {
+                banner.className = 'mt-3 w-full max-w-md py-2.5 px-4 rounded-xl bg-slate-800 text-white text-center font-extrabold text-sm sm:text-base shadow';
+                banner.textContent = 'Bấm nút bên dưới để xem thứ tự siết từng con ốc';
+            }
+        }
+    </script>
+</body>
+</html>
