@@ -53,7 +53,7 @@
           </svg>
         </div>
         <div>
-          <h1 class="text-lg sm:text-xl font-extrabold tracking-tight leading-tight">TRA CỨU LẮP MẶT BÍCH CẤP NƯỚC</h1>
+          <h1 class="text-lg sm:text-xl font-extrabold tracking-tight leading-tight">HƯỚNG DẪN SIẾT BULONG MẶT BÍCH</h1>
           <p class="text-xs sm:text-sm text-amber-300 font-semibold">Gang • Thép • Nhựa HDPE (DN50 → DN1600)</p>
         </div>
       </div>
@@ -146,7 +146,7 @@
         <!-- 1C. CHỌN 2 LOẠI BULONG (INOX VS THÉP) -->
         <div>
           <label class="block text-sm font-extrabold text-slate-700 uppercase tracking-wide mb-2.5">
-            D. Chọn loại Bulong sử dụng ngoài công trường (2 loại phổ biến):
+            D. Chọn loại Bulong:
           </label>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <button type="button" onclick="setBoltType('inox')" id="btn-bolt-inox"
@@ -157,7 +157,7 @@
               <div>
                 <div class="font-extrabold text-base">1. Bulong Inox (304 / 316)</div>
                 <div class="text-xs mt-0.5 opacity-90 leading-relaxed">
-                  Chống gỉ tuyệt đối trong hố van, môi trường ẩm ướt. <b>Bắt buộc bôi mỡ chống kẹt ren</b> trước khi siết.
+                  Bôi mỡ chống kẹt ren trước khi vặn.
                 </div>
               </div>
             </button>
@@ -168,9 +168,9 @@
                 THÉP
               </div>
               <div>
-                <div class="font-extrabold text-base">2. Bulong Thép (Mạ kẽm / Cấp 8.8)</div>
+                <div class="font-extrabold text-base">2. Bulong Thép (Mạ kẽm / 8.8)</div>
                 <div class="text-xs mt-0.5 opacity-90 leading-relaxed">
-                  Chịu kéo khỏe, ít kẹt ren, chuyên dùng tuyến ống áp lực cao & cỡ lớn. <b>Cần xịt kẽm chống gỉ</b> sau khi lắp.
+                  Xịt kẽm chống gỉ sau khi siết xong.
                 </div>
               </div>
             </button>
@@ -179,18 +179,17 @@
       </div>
     </section>
 
-    <!-- BƯỚC 2: BẢNG DỤNG CỤ ĐỒ NGHỀ & HÌNH VẼ MINH HỌA -->
+    <!-- BƯỚC 2: THÔNG SỐ CƠ BẢN CẦN BIẾT (ĐÃ LƯỢC BỎ PHẦN KHOANH XANH) -->
     <section class="bg-white rounded-2xl shadow-sm border-2 border-slate-200 overflow-hidden">
       <div class="bg-slate-900 text-white px-4 py-3 flex items-center justify-between">
         <div class="flex items-center gap-2.5">
           <span class="w-7 h-7 rounded-lg bg-amber-400 text-slate-900 font-black flex items-center justify-center text-base">2</span>
-          <h2 class="font-extrabold text-base sm:text-lg tracking-wide">ĐỒ NGHỀ & VẬT TƯ CẦN LẤY RA KHO</h2>
+          <h2 class="font-extrabold text-base sm:text-lg tracking-wide">THÔNG SỐ BULONG & CỜ LÊ</h2>
         </div>
         <span id="badge-summary" class="text-xs font-mono-tech bg-slate-800 text-amber-300 px-2.5 py-1 rounded-md font-bold"></span>
       </div>
 
-      <div class="p-4 sm:p-5 space-y-5">
-        <!-- 3 Ô THÔNG SỐ CHÍNH -->
+      <div class="p-4 sm:p-5">
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <div class="bg-blue-50 border-2 border-blue-200 rounded-xl p-3.5 text-center">
             <div class="text-xs font-extrabold text-blue-800 uppercase">Cỡ Bulong & Chiều Dài</div>
@@ -210,51 +209,34 @@
             <div id="spec-drive" class="text-xs font-semibold text-emerald-900">Đầu khẩu 1/2" hoặc 3/4"</div>
           </div>
         </div>
-
-        <!-- HÌNH VẼ MINH HỌA CÁCH LẮP 1 BỘ BULONG -->
-        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5">
-          <div class="text-xs font-extrabold text-slate-600 uppercase mb-2 flex items-center justify-between">
-            <span>Hình minh họa thứ tự xếp 1 bộ bulong chuẩn:</span>
-            <span class="text-blue-700 font-bold">Dư 2 – 3 bước ren</span>
-          </div>
-          <div id="assembly-svg-container" class="w-full overflow-x-auto flex justify-center"></div>
-        </div>
-
-        <!-- DANH SÁCH ĐỒ NGHỀ KÈM HÌNH VẼ TRỰC QUAN -->
-        <div>
-          <h3 class="text-sm font-extrabold text-slate-800 uppercase tracking-wide mb-3">
-            Bảng kiểm tra đồ nghề tương ứng với <span id="tool-bolt-label" class="text-blue-700 underline">Bulong Inox</span>:
-          </h3>
-          <div id="tools-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
-        </div>
       </div>
     </section>
 
-    <!-- BƯỚC 3: LỰC SIẾT BULONG & SƠ ĐỒ ĐÈN LED HƯỚNG DẪN -->
+    <!-- BƯỚC 3: HƯỚNG DẪN CÁCH VẶN BULONG, LỰC SIẾT & SƠ ĐỒ ĐÈN LED -->
     <section class="bg-white rounded-2xl shadow-sm border-2 border-slate-200 overflow-hidden">
       <div class="bg-slate-900 text-white px-4 py-3 flex items-center gap-2.5">
         <span class="w-7 h-7 rounded-lg bg-amber-400 text-slate-900 font-black flex items-center justify-center text-base">3</span>
-        <h2 class="font-extrabold text-base sm:text-lg tracking-wide">LỰC SIẾT & SƠ ĐỒ ĐÈN LED THỨ TỰ SIẾT</h2>
+        <h2 class="font-extrabold text-base sm:text-lg tracking-wide">CÁCH VẶN BULONG & SƠ ĐỒ ĐÈN LED</h2>
       </div>
 
       <div class="p-4 sm:p-5 space-y-5">
-        <!-- BẢNG LỰC SIẾT THEO 3 LOẠI MẶT BÍCH & 2 LOẠI BULONG -->
+        <!-- BẢNG LỰC SIẾT & 3 LƯỢT VẶN -->
         <div class="bg-slate-900 text-white rounded-2xl p-4 sm:p-5 border-2 border-slate-800">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-700">
             <div>
-              <div class="text-xs font-bold text-amber-400 uppercase tracking-wider">Lực siết chuẩn (100%) cần cài trên Cần Siết Lực:</div>
+              <div class="text-xs font-bold text-amber-400 uppercase tracking-wider">Lực siết chuẩn (100%) cài trên Cần Siết Lực:</div>
               <div id="torque-combo-title" class="text-sm sm:text-base font-bold text-slate-200 mt-0.5">
                 Bích Gang • Bulong Inox • M16
               </div>
             </div>
             <div class="flex items-baseline gap-3 bg-slate-800 px-4 py-2.5 rounded-xl border border-slate-700">
               <div>
-                <span id="torque-nm" class="font-mono-tech text-3xl sm:text-4xl font-black text-amber-400">110</span>
+                <span id="torque-nm" class="font-mono-tech text-3xl sm:text-4xl font-black text-amber-400">100</span>
                 <span class="text-sm font-extrabold text-amber-200 ml-1">N.m</span>
               </div>
               <span class="text-slate-500 font-bold">|</span>
               <div>
-                <span id="torque-kgfm" class="font-mono-tech text-xl sm:text-2xl font-extrabold text-emerald-400">11.2</span>
+                <span id="torque-kgfm" class="font-mono-tech text-xl sm:text-2xl font-extrabold text-emerald-400">10.2</span>
                 <span class="text-xs font-bold text-emerald-200 ml-1">kgf.m</span>
               </div>
             </div>
@@ -264,33 +246,33 @@
           <div class="grid grid-cols-3 gap-2.5 pt-4">
             <div class="bg-slate-800/90 rounded-xl p-3 border border-slate-700 text-center">
               <div class="text-[11px] sm:text-xs font-extrabold text-sky-400 uppercase">Lượt 1: Gá đều (30%)</div>
-              <div id="stage-1-nm" class="font-mono-tech text-lg sm:text-2xl font-black text-white mt-1">33 N.m</div>
-              <div class="text-[11px] text-slate-400 mt-0.5">Siết hình sao đối xứng</div>
+              <div id="stage-1-nm" class="font-mono-tech text-lg sm:text-2xl font-black text-white mt-1">30 N.m</div>
+              <div class="text-[11px] text-slate-300 mt-0.5">Vặn đối xứng hình sao</div>
             </div>
             <div class="bg-slate-800/90 rounded-xl p-3 border border-slate-700 text-center">
               <div class="text-[11px] sm:text-xs font-extrabold text-amber-400 uppercase">Lượt 2: Ép gioăng (70%)</div>
-              <div id="stage-2-nm" class="font-mono-tech text-lg sm:text-2xl font-black text-white mt-1">77 N.m</div>
-              <div class="text-[11px] text-slate-400 mt-0.5">Siết hình sao đối xứng</div>
+              <div id="stage-2-nm" class="font-mono-tech text-lg sm:text-2xl font-black text-white mt-1">70 N.m</div>
+              <div class="text-[11px] text-slate-300 mt-0.5">Vặn đối xứng hình sao</div>
             </div>
             <div class="bg-emerald-950/80 rounded-xl p-3 border-2 border-emerald-500 text-center">
               <div class="text-[11px] sm:text-xs font-extrabold text-emerald-400 uppercase">Lượt 3: Đủ lực (100%)</div>
-              <div id="stage-3-nm" class="font-mono-tech text-lg sm:text-2xl font-black text-emerald-300 mt-1">110 N.m</div>
-              <div class="text-[11px] text-emerald-200 mt-0.5">Nghe tiếng "Tạch" thì dừng</div>
+              <div id="stage-3-nm" class="font-mono-tech text-lg sm:text-2xl font-black text-emerald-300 mt-1">100 N.m</div>
+              <div class="text-[11px] text-emerald-200 mt-0.5">Nghe "Tạch" thì dừng</div>
             </div>
           </div>
 
           <!-- BẢNG SO SÁNH NHANH LỰC SIẾT 3 LOẠI BÍCH & 2 LOẠI BULONG -->
           <div class="mt-4 pt-3 border-t border-slate-800">
             <div class="text-xs font-bold text-slate-400 uppercase mb-2">
-              Bảng đối chiếu nhanh lực siết (N.m) cùng cỡ bulong <span id="compare-bolt-name" class="text-white">M16</span> theo vật liệu mặt bích:
+              Đối chiếu lực siết (N.m) cỡ <span id="compare-bolt-name" class="text-white">M16</span> theo mặt bích:
             </div>
             <div class="overflow-x-auto">
               <table class="w-full text-xs sm:text-sm text-left border-collapse">
                 <thead>
                   <tr class="bg-slate-800 text-slate-300">
                     <th class="p-2 rounded-tl-lg">Loại Mặt Bích</th>
-                    <th class="p-2 text-center">Bulong Inox (304/316)</th>
-                    <th class="p-2 text-center rounded-tr-lg">Bulong Thép (Mạ kẽm / 8.8)</th>
+                    <th class="p-2 text-center">Bulong Inox</th>
+                    <th class="p-2 text-center rounded-tr-lg">Bulong Thép</th>
                   </tr>
                 </thead>
                 <tbody id="torque-matrix-body" class="divide-y divide-slate-800 font-mono-tech">
@@ -309,10 +291,10 @@
             <div>
               <h3 class="font-extrabold text-base sm:text-lg text-amber-400 flex items-center gap-2">
                 <span class="inline-block w-3 h-3 rounded-full bg-red-500 animate-ping"></span>
-                SƠ ĐỒ ĐÈN LED CHỈ THỨ TỰ SIẾT HÌNH SAO
+                SƠ ĐỒ ĐÈN LED CHỈ THỨ TỰ VẶN
               </h3>
               <p id="led-subtitle" class="text-xs text-slate-300 mt-0.5">
-                Đèn ĐỎ nhấp nháy = Ốc đang siết • Đèn XANH = Đã siết xong
+                Đèn ĐỎ nhấp nháy = Ốc đang vặn • Đèn XANH = Đã vặn xong
               </p>
             </div>
             <div class="text-xs font-mono-tech bg-slate-900 border border-slate-700 px-3 py-1.5 rounded-lg text-slate-200">
@@ -326,7 +308,7 @@
 
             <!-- THANH TRẠNG THÁI BƯỚC HIỆN TẠI -->
             <div id="led-instruction-banner" class="w-full mt-2 bg-slate-800 border border-slate-700 rounded-xl px-4 py-2.5 text-center text-sm sm:text-base font-bold text-amber-300">
-              Bấm "ỐC TIẾP THEO" hoặc "CHẠY TỰ ĐỘNG" để xem thứ tự siết
+              Bấm "ỐC TIẾP THEO" hoặc "CHẠY TỰ ĐỘNG" để xem thứ tự vặn
             </div>
           </div>
 
@@ -354,7 +336,6 @@
   <script>
     // =========================================================================
     // 1. CƠ SỞ DỮ LIỆU TIÊU CHUẨN MẶT BÍCH CẤP NƯỚC (DN50 -> DN1600)
-    // Tham chiếu tiêu chuẩn BS EN 1092-1 / 1092-2 & ISO 7005 (PN10, PN16, PN25)
     // =========================================================================
     const FLANGE_SPECS = {
       PN10: [
@@ -425,7 +406,6 @@
       ]
     };
 
-    // Cấu hình cấp ống cho từng loại vật liệu
     const PIPE_CONFIG = {
       gang: {
         name: 'Ống & Bích Gang cầu',
@@ -458,108 +438,27 @@
       }
     };
 
-    // Bảng thông số Cờ lê, Đầu khẩu và Lực siết chuẩn (N.m) cho từng cỡ Bulong
     const BOLT_DATA = {
-      M16: {
-        wrench: 'SỐ 24',
-        drive: 'Đầu khẩu 1/2" (hoặc cờ lê 24)',
-        torque: {
-          thep: { thep: 135, inox: 115 },
-          gang: { thep: 115, inox: 100 },
-          hdpe: { thep: 75,  inox: 65  }
-        }
-      },
-      M20: {
-        wrench: 'SỐ 30',
-        drive: 'Đầu khẩu 1/2" hoặc 3/4"',
-        torque: {
-          thep: { thep: 260, inox: 220 },
-          gang: { thep: 220, inox: 185 },
-          hdpe: { thep: 135, inox: 115 }
-        }
-      },
-      M24: {
-        wrench: 'SỐ 36',
-        drive: 'Đầu khẩu 3/4" (cần siết dài)',
-        torque: {
-          thep: { thep: 450, inox: 380 },
-          gang: { thep: 375, inox: 320 },
-          hdpe: { thep: 220, inox: 190 }
-        }
-      },
-      M27: {
-        wrench: 'SỐ 41',
-        drive: 'Đầu khẩu 3/4" hoặc 1"',
-        torque: {
-          thep: { thep: 660, inox: 550 },
-          gang: { thep: 540, inox: 460 },
-          hdpe: { thep: 310, inox: 265 }
-        }
-      },
-      M30: {
-        wrench: 'SỐ 46',
-        drive: 'Đầu khẩu 3/4" hoặc 1"',
-        torque: {
-          thep: { thep: 900, inox: 750 },
-          gang: { thep: 740, inox: 620 },
-          hdpe: { thep: 410, inox: 350 }
-        }
-      },
-      M33: {
-        wrench: 'SỐ 50',
-        drive: 'Đầu khẩu 1" (hoặc súng thủy lực)',
-        torque: {
-          thep: { thep: 1220, inox: 1020 },
-          gang: { thep: 980,  inox: 830  },
-          hdpe: { thep: 520,  inox: 440  }
-        }
-      },
-      M36: {
-        wrench: 'SỐ 55',
-        drive: 'Đầu khẩu 1" / Súng nhân lực',
-        torque: {
-          thep: { thep: 1580, inox: 1320 },
-          gang: { thep: 1260, inox: 1060 },
-          hdpe: { thep: 650,  inox: 550  }
-        }
-      },
-      M39: {
-        wrench: 'SỐ 60',
-        drive: 'Đầu khẩu 1" / Siết thủy lực',
-        torque: {
-          thep: { thep: 2050, inox: 1700 },
-          gang: { thep: 1620, inox: 1360 },
-          hdpe: { thep: 800,  inox: 680  }
-        }
-      },
-      M45: {
-        wrench: 'SỐ 70',
-        drive: 'Khẩu 1-1/2" / Siết thủy lực',
-        torque: {
-          thep: { thep: 3150, inox: 2600 },
-          gang: { thep: 2450, inox: 2050 },
-          hdpe: { thep: 1150, inox: 980  }
-        }
-      },
-      M52: {
-        wrench: 'SỐ 80',
-        drive: 'Khẩu 1-1/2" / Siết thủy lực',
-        torque: {
-          thep: { thep: 4850, inox: 4000 },
-          gang: { thep: 3750, inox: 3150 },
-          hdpe: { thep: 1650, inox: 1400 }
-        }
-      }
+      M16: { wrench: 'SỐ 24', drive: 'Đầu khẩu 1/2" (hoặc cờ lê 24)', torque: { thep: { thep: 135, inox: 115 }, gang: { thep: 115, inox: 100 }, hdpe: { thep: 75, inox: 65 } } },
+      M20: { wrench: 'SỐ 30', drive: 'Đầu khẩu 1/2" hoặc 3/4"', torque: { thep: { thep: 260, inox: 220 }, gang: { thep: 220, inox: 185 }, hdpe: { thep: 135, inox: 115 } } },
+      M24: { wrench: 'SỐ 36', drive: 'Đầu khẩu 3/4" (cần siết dài)', torque: { thep: { thep: 450, inox: 380 }, gang: { thep: 375, inox: 320 }, hdpe: { thep: 220, inox: 190 } } },
+      M27: { wrench: 'SỐ 41', drive: 'Đầu khẩu 3/4" hoặc 1"', torque: { thep: { thep: 660, inox: 550 }, gang: { thep: 540, inox: 460 }, hdpe: { thep: 310, inox: 265 } } },
+      M30: { wrench: 'SỐ 46', drive: 'Đầu khẩu 3/4" hoặc 1"', torque: { thep: { thep: 900, inox: 750 }, gang: { thep: 740, inox: 620 }, hdpe: { thep: 410, inox: 350 } } },
+      M33: { wrench: 'SỐ 50', drive: 'Đầu khẩu 1" (hoặc súng thủy lực)', torque: { thep: { thep: 1220, inox: 1020 }, gang: { thep: 980, inox: 830 }, hdpe: { thep: 520, inox: 440 } } },
+      M36: { wrench: 'SỐ 55', drive: 'Đầu khẩu 1" / Súng nhân lực', torque: { thep: { thep: 1580, inox: 1320 }, gang: { thep: 1260, inox: 1060 }, hdpe: { thep: 650, inox: 550 } } },
+      M39: { wrench: 'SỐ 60', drive: 'Đầu khẩu 1" / Siết thủy lực', torque: { thep: { thep: 2050, inox: 1700 }, gang: { thep: 1620, inox: 1360 }, hdpe: { thep: 800, inox: 680 } } },
+      M45: { wrench: 'SỐ 70', drive: 'Khẩu 1-1/2" / Siết thủy lực', torque: { thep: { thep: 3150, inox: 2600 }, gang: { thep: 2450, inox: 2050 }, hdpe: { thep: 1150, inox: 980 } } },
+      M52: { wrench: 'SỐ 80', drive: 'Khẩu 1-1/2" / Siết thủy lực', torque: { thep: { thep: 4850, inox: 4000 }, gang: { thep: 3750, inox: 3150 }, hdpe: { thep: 1650, inox: 1400 } } }
     };
 
     // =========================================================================
     // 2. TRẠNG THÁI ỨNG DỤNG
     // =========================================================================
     let state = {
-      pipeType: 'gang', // 'gang' | 'thep' | 'hdpe'
+      pipeType: 'gang',
       pn: 'PN10',
       dn: 100,
-      boltType: 'inox', // 'inox' | 'thep'
+      boltType: 'inox',
       ledStep: 0,
       autoTimer: null
     };
@@ -577,7 +476,6 @@
       const half = Math.floor(n / 2);
       const quarter = Math.max(1, Math.round(n / 4));
 
-      // Chia theo các nhóm đối xứng 180 độ và 90 độ
       for (let offset = 0; offset < quarter; offset++) {
         for (let q = 0; q < 4; q++) {
           const idx = (offset + q * quarter) % n;
@@ -592,7 +490,6 @@
           }
         }
       }
-      // Bổ sung nếu còn lỗ lẻ
       for (let i = 0; i < n; i++) {
         if (!visited[i]) {
           visited[i] = true;
@@ -679,7 +576,6 @@
     }
 
     function renderAll() {
-      // 1. Highlight nút chọn loại ống
       ['gang', 'thep', 'hdpe'].forEach(t => {
         const btn = document.getElementById(`btn-pipe-${t}`);
         if (t === state.pipeType) {
@@ -689,7 +585,6 @@
         }
       });
 
-      // 2. Highlight nút chọn loại bulong
       ['inox', 'thep'].forEach(b => {
         const btn = document.getElementById(`btn-bolt-${b}`);
         if (b === state.boltType) {
@@ -699,7 +594,6 @@
         }
       });
 
-      // 3. Lấy dữ liệu thông số hiện tại
       const list = getAvailableSpecs();
       const spec = list.find(item => item.dn === state.dn) || list[0];
       const boltInfo = BOLT_DATA[spec.bolt];
@@ -707,7 +601,6 @@
       const torqueNm = boltInfo.torque[state.pipeType][state.boltType];
       const torqueKgfm = (torqueNm / 9.80665).toFixed(1);
 
-      // Cập nhật hint đường kính
       document.getElementById('dn-hint').textContent = state.pipeType === 'hdpe'
         ? `Ống HDPE ngoài D${spec.odHdpe}mm • Đường kính tâm lỗ bulong PCD = ${spec.pcd}mm`
         : `Đường kính danh nghĩa DN${spec.dn} • Đường kính tâm lỗ bulong PCD = ${spec.pcd}mm`;
@@ -715,7 +608,6 @@
       document.getElementById('badge-summary').textContent =
         `${PIPE_CONFIG[state.pipeType].shortName} • ${state.pn} • ${state.pipeType === 'hdpe' ? 'D' + spec.odHdpe : 'DN' + spec.dn}`;
 
-      // 4. Cập nhật Bước 2 (Thông số vật tư & đồ nghề)
       document.getElementById('spec-bolt-size').textContent = `${spec.bolt} × ${boltLen}`;
       document.getElementById('spec-bolt-note').textContent = state.pipeType === 'hdpe'
         ? 'Đã cộng chiều dày 2 cổ Stub End HDPE'
@@ -724,10 +616,6 @@
       document.getElementById('spec-wrench').textContent = boltInfo.wrench;
       document.getElementById('spec-drive').textContent = boltInfo.drive;
 
-      renderAssemblySvg(spec.bolt, boltLen, state.pipeType);
-      renderToolsGrid(boltInfo, spec);
-
-      // 5. Cập nhật Bước 3 (Lực siết & Bảng đối chiếu)
       const pipeShort = PIPE_CONFIG[state.pipeType].shortName;
       const boltShort = state.boltType === 'inox' ? 'Bulong Inox' : 'Bulong Thép';
       document.getElementById('torque-combo-title').textContent = `${pipeShort} • ${boltShort} • ${spec.bolt}`;
@@ -762,182 +650,26 @@
     }
 
     // =========================================================================
-    // 5. HÌNH VẼ SVG MẶT CẮT LẮP 1 BỘ BULONG
-    // =========================================================================
-    function renderAssemblySvg(boltSize, boltLen, pipeType) {
-      const isHdpe = pipeType === 'hdpe';
-      const flangeColor = pipeType === 'hdpe' ? '#059669' : (pipeType === 'thep' ? '#2563eb' : '#475569');
-      const boltColor = state.boltType === 'inox' ? '#94a3b8' : '#d97706';
-
-      const svg = `
-        <svg viewBox="0 0 640 165" class="w-full max-w-[620px] h-auto">
-          <!-- Nền nhãn chú thích -->
-          <text x="55" y="22" font-size="11" font-weight="800" fill="#1e293b" text-anchor="middle">Đầu Bulong</text>
-          <text x="145" y="22" font-size="11" font-weight="800" fill="#0369a1" text-anchor="middle">Long đền 1</text>
-          <text x="275" y="22" font-size="11" font-weight="800" fill="#0f172a" text-anchor="middle">${isHdpe ? 'Bích lồng + Stub End + Gioăng' : '2 Mặt Bích + Gioăng Cao Su'}</text>
-          <text x="415" y="22" font-size="11" font-weight="800" fill="#0369a1" text-anchor="middle">Long đền 2</text>
-          <text x="485" y="22" font-size="11" font-weight="800" fill="#1e293b" text-anchor="middle">Đai ốc (Tán)</text>
-          <text x="575" y="22" font-size="11" font-weight="800" fill="#dc2626" text-anchor="middle">Dư 2-3 ren</text>
-
-          <!-- Mũ bulong -->
-          <rect x="35" y="55" width="32" height="58" rx="4" fill="${boltColor}" stroke="#0f172a" stroke-width="2"/>
-          <line x1="35" y1="70" x2="67" y2="70" stroke="#0f172a" stroke-width="1.5"/>
-          <line x1="35" y1="98" x2="67" y2="98" stroke="#0f172a" stroke-width="1.5"/>
-
-          <!-- Thân bulong xuyên suốt -->
-          <rect x="67" y="72" width="525" height="24" fill="${boltColor}" stroke="#0f172a" stroke-width="2"/>
-          <!-- Vân ren cuối bulong -->
-          <g stroke="#0f172a" stroke-width="1.5">
-            <line x1="525" y1="72" x2="531" y2="96"/>
-            <line x1="535" y1="72" x2="541" y2="96"/>
-            <line x1="545" y1="72" x2="551" y2="96"/>
-            <line x1="555" y1="72" x2="561" y2="96"/>
-            <line x1="565" y1="72" x2="571" y2="96"/>
-            <line x1="575" y1="72" x2="581" y2="96"/>
-          </g>
-
-          <!-- Long đền trái -->
-          <rect x="135" y="48" width="12" height="72" rx="2" fill="#38bdf8" stroke="#0f172a" stroke-width="2"/>
-
-          <!-- Mặt bích trái -->
-          <rect x="149" y="34" width="66" height="100" rx="4" fill="${flangeColor}" stroke="#0f172a" stroke-width="2"/>
-          ${isHdpe ? `<rect x="215" y="38" width="44" height="92" rx="3" fill="#10b981" stroke="#0f172a" stroke-width="2"/>` : ''}
-
-          <!-- Gioăng cao su EPDM ở giữa -->
-          <rect x="${isHdpe ? 261 : 217}" y="38" width="16" height="92" rx="2" fill="#1e293b" stroke="#f59e0b" stroke-width="2"/>
-
-          <!-- Mặt bích phải -->
-          ${isHdpe ? `<rect x="279" y="38" width="44" height="92" rx="3" fill="#10b981" stroke="#0f172a" stroke-width="2"/>` : ''}
-          <rect x="${isHdpe ? 325 : 235}" y="34" width="66" height="100" rx="4" fill="${flangeColor}" stroke="#0f172a" stroke-width="2"/>
-
-          <!-- Long đền phải -->
-          <rect x="408" y="48" width="12" height="72" rx="2" fill="#38bdf8" stroke="#0f172a" stroke-width="2"/>
-
-          <!-- Đai ốc (Tán) -->
-          <rect x="422" y="54" width="38" height="60" rx="4" fill="${boltColor}" stroke="#0f172a" stroke-width="2"/>
-          <line x1="422" y1="70" x2="460" y2="70" stroke="#0f172a" stroke-width="1.5"/>
-          <line x1="422" y1="98" x2="460" y2="98" stroke="#0f172a" stroke-width="1.5"/>
-
-          <!-- Kích thước tổng chiều dài -->
-          <line x1="67" y1="148" x2="592" y2="148" stroke="#dc2626" stroke-width="2" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
-          <rect x="255" y="137" width="150" height="20" rx="4" fill="#fef2f2" stroke="#dc2626" stroke-width="1.2"/>
-          <text x="330" y="151" font-size="12" font-weight="900" fill="#b91c1c" text-anchor="middle">${boltSize} × ${boltLen} mm</text>
-        </svg>
-      `;
-      document.getElementById('assembly-svg-container').innerHTML = svg;
-    }
-
-    // =========================================================================
-    // 6. BẢNG ĐỒ NGHỀ TƯƠNG ỨNG TỪNG LOẠI BULONG KÈM HÌNH VẼ SVG
-    // =========================================================================
-    function renderToolsGrid(boltInfo, spec) {
-      const isInox = state.boltType === 'inox';
-      document.getElementById('tool-bolt-label').textContent = isInox ? 'Bulong Inox (304/316)' : 'Bulong Thép (Mạ kẽm / 8.8)';
-
-      const tools = [
-        {
-          title: `1. Cần siết lực (${boltInfo.drive.split(' ')[2] || 'Chuyên dụng'})`,
-          desc: `Cài đặt lực siết chuẩn theo Bảng ở Bước 3, siết đến khi nghe tiếng "Tạch".`,
-          svg: `<svg viewBox="0 0 80 56" class="w-16 h-12 shrink-0">
-                  <rect x="8" y="23" width="54" height="10" rx="3" fill="#334155"/>
-                  <rect x="4" y="21" width="18" height="14" rx="3" fill="#f59e0b"/>
-                  <circle cx="64" cy="28" r="10" fill="#64748b" stroke="#0f172a" stroke-width="2"/>
-                  <circle cx="64" cy="28" r="4" fill="#f8fafc"/>
-                </svg>`
-        },
-        {
-          title: `2. Cờ lê vòng miệng & Đầu khẩu ${boltInfo.wrench}`,
-          desc: `1 đầu giữ cố định mũ bulong, 1 đầu lắp vào cần siết lực để vặn đai ốc.`,
-          svg: `<svg viewBox="0 0 80 56" class="w-16 h-12 shrink-0">
-                  <path d="M18 24 H58 A10 10 0 1 1 58 32 H18 A10 10 0 1 1 18 24 Z" fill="#94a3b8" stroke="#1e293b" stroke-width="2"/>
-                  <circle cx="16" cy="28" r="5" fill="#f8fafc"/>
-                  <circle cx="62" cy="28" r="5" fill="#f8fafc"/>
-                  <text x="40" y="31" font-size="9" font-weight="900" fill="#0f172a" text-anchor="middle">${boltInfo.wrench.replace('SỐ ', '')}</text>
-                </svg>`
-        },
-        isInox ? {
-          title: '3. Mỡ chống kẹt ren (Anti-Seize)',
-          desc: 'BẮT BUỘC quét lên ren bulong Inox trước khi vặn để chống cháy/kẹt cứng ren.',
-          highlight: true,
-          svg: `<svg viewBox="0 0 80 56" class="w-16 h-12 shrink-0">
-                  <rect x="24" y="18" width="32" height="32" rx="4" fill="#0284c7" stroke="#0f172a" stroke-width="2"/>
-                  <rect x="28" y="10" width="24" height="8" rx="2" fill="#f59e0b" stroke="#0f172a" stroke-width="1.5"/>
-                  <text x="40" y="37" font-size="8" font-weight="900" fill="#ffffff" text-anchor="middle">MỠ INOX</text>
-                </svg>`
-        } : {
-          title: '3. Bình xịt kẽm lạnh & Bàn chải sắt',
-          desc: 'Đánh sạch gỉ mặt bích trước khi lắp, xịt phủ kẽm bảo vệ đầu bulong thép sau khi siết.',
-          highlight: true,
-          svg: `<svg viewBox="0 0 80 56" class="w-16 h-12 shrink-0">
-                  <rect x="26" y="18" width="26" height="32" rx="4" fill="#d97706" stroke="#0f172a" stroke-width="2"/>
-                  <rect x="33" y="11" width="12" height="7" rx="1" fill="#e2e8f0" stroke="#0f172a" stroke-width="1.5"/>
-                  <text x="39" y="37" font-size="8" font-weight="900" fill="#ffffff" text-anchor="middle">KẼM XỊT</text>
-                </svg>`
-        },
-        {
-          title: `4. Gioăng cao su EPDM ${state.pipeType === 'hdpe' ? 'D' + spec.odHdpe : 'DN' + spec.dn}`,
-          desc: 'Gioăng cao su chuyên dụng cho nước sạch, đặt đồng tâm vào giữa 2 mặt bích.',
-          svg: `<svg viewBox="0 0 80 56" class="w-16 h-12 shrink-0">
-                  <circle cx="40" cy="28" r="20" fill="none" stroke="#1e293b" stroke-width="8"/>
-                  <circle cx="40" cy="28" r="20" fill="none" stroke="#10b981" stroke-width="2" stroke-dasharray="4 3"/>
-                </svg>`
-        },
-        {
-          title: '5. Thước lá & Bút đánh dấu sơn',
-          desc: 'Đo khe hở đều xung quanh mặt bích và đánh dấu vạch sơn lên con ốc đã siết đủ lực.',
-          svg: `<svg viewBox="0 0 80 56" class="w-16 h-12 shrink-0">
-                  <rect x="12" y="22" width="56" height="12" rx="2" fill="#facc15" stroke="#0f172a" stroke-width="2"/>
-                  <line x1="22" y1="22" x2="22" y2="28" stroke="#0f172a" stroke-width="1.5"/>
-                  <line x1="32" y1="22" x2="32" y2="30" stroke="#0f172a" stroke-width="1.5"/>
-                  <line x1="42" y1="22" x2="42" y2="28" stroke="#0f172a" stroke-width="1.5"/>
-                  <line x1="52" y1="22" x2="52" y2="30" stroke="#0f172a" stroke-width="1.5"/>
-                </svg>`
-        },
-        {
-          title: spec.holes >= 20 ? '6. Súng nhân lực / Kích thủy lực' : '6. Cây đột tâm lỗ (Xà beng định vị)',
-          desc: spec.holes >= 20
-            ? 'Bích cỡ lớn nhiều bulong nên dùng súng nhân lực hoặc siết đồng thời 2 người đối diện.'
-            : 'Dùng xỏ qua 2 lỗ đối diện để căn thẳng tâm 2 mặt bích trước khi xỏ bulong.',
-          svg: `<svg viewBox="0 0 80 56" class="w-16 h-12 shrink-0">
-                  <polygon points="12,32 68,24 68,32 12,36" fill="#475569" stroke="#0f172a" stroke-width="2"/>
-                </svg>`
-        }
-      ];
-
-      document.getElementById('tools-grid').innerHTML = tools.map(t => `
-        <div class="p-3 rounded-xl border-2 ${t.highlight ? 'border-amber-400 bg-amber-50/70' : 'border-slate-200 bg-slate-50'} flex items-center gap-3">
-          <div class="bg-white rounded-lg p-1 border border-slate-200 shadow-xs">
-            ${t.svg}
-          </div>
-          <div>
-            <div class="font-extrabold text-xs sm:text-sm text-slate-900 leading-snug">${t.title}</div>
-            <div class="text-xs text-slate-600 mt-0.5 leading-relaxed">${t.desc}</div>
-          </div>
-        </div>
-      `).join('');
-    }
-
-    // =========================================================================
-    // 7. CẢNH BÁO AN TOÀN KỸ THUẬT THEO TỔ HỢP VẬT LIỆU
+    // 5. LƯU Ý NHANH KHI VẶN BULONG
     // =========================================================================
     function renderSafetyAlert(spec, torqueNm) {
       const box = document.getElementById('safety-alert');
       let msgs = [];
 
       if (state.pipeType === 'hdpe') {
-        msgs.push(`<b>Lưu ý Bích Nhựa HDPE:</b> Không được siết vượt quá <b>${torqueNm} N.m</b> để tránh làm biến dạng hoặc nứt cổ nối Stub End PE100.`);
+        msgs.push(`<b>Bích Nhựa HDPE:</b> Không vặn quá <b>${torqueNm} N.m</b> để tránh nứt cổ nối Stub End.`);
       } else if (state.pipeType === 'gang') {
-        msgs.push(`<b>Lưu ý Bích Gang:</b> Phải siết đều từng lượt 30% → 70% → 100%, tuyệt đối không siết căng ngay 1 bên gây nứt tai mặt bích gang.`);
+        msgs.push(`<b>Bích Gang:</b> Vặn đều 3 lượt (30% → 70% → 100%), không siết căng 1 bên tránh nứt tai bích.`);
       } else {
-        msgs.push(`<b>Lưu ý Bích Thép:</b> Đảm bảo bề mặt tiếp xúc phẳng, sạch xỉ hàn trước khi đặt gioăng EPDM.`);
+        msgs.push(`<b>Bích Thép:</b> Siết đều hình sao để ép phẳng gioăng cao su.`);
       }
 
       if (state.boltType === 'inox') {
-        msgs.push(`<b>Cảnh báo Bulong Inox:</b> Bắt buộc bôi mỡ chống kẹt ren (Anti-seize) và vặn từ từ, không dùng súng hơi tốc độ cao gây cháy ren.`);
+        msgs.push(`<b>Bulong Inox:</b> Bắt buộc bôi mỡ chống kẹt ren và vặn từ từ (không bắn súng tốc độ cao).`);
       }
 
       if (spec.dn >= 700) {
-        msgs.push(`<b>Ống đường kính lớn (DN${spec.dn} – ${spec.holes} lỗ):</b> Nên bố trí 2 công nhân đứng đối diện 180° siết đồng thời theo sơ đồ đèn LED.`);
+        msgs.push(`<b>Ống lớn (DN${spec.dn}):</b> Nên 2 người đứng đối diện 180° vặn cùng lúc theo sơ đồ LED.`);
       }
 
       box.className = 'rounded-xl p-3.5 border-2 border-amber-400 bg-amber-50 text-amber-950 flex items-start gap-3';
@@ -948,7 +680,7 @@
     }
 
     // =========================================================================
-    // 8. VẼ SƠ ĐỒ ĐÈN LED HƯỚNG DẪN THỨ TỰ SIẾT HÌNH SAO
+    // 6. VẼ SƠ ĐỒ ĐÈN LED HƯỚNG DẪN THỨ TỰ VẶN
     // =========================================================================
     function renderLedDiagram(spec) {
       const n = spec.holes;
@@ -965,7 +697,6 @@
       const holeR = n <= 8 ? 17 : (n <= 16 ? 13 : (n <= 28 ? 10 : 8));
       const fontSize = n <= 8 ? 13 : (n <= 16 ? 10.5 : (n <= 28 ? 8.5 : 7));
 
-      // Tính tọa độ từng lỗ bulong
       const points = [];
       for (let i = 0; i < n; i++) {
         const angle = (-Math.PI / 2) + (2 * Math.PI * i) / n;
@@ -976,7 +707,6 @@
         });
       }
 
-      // Vẽ đường nối sao các bước đã đi qua + bước hiện tại
       let starLines = '';
       for (let s = 0; s < state.ledStep; s++) {
         const p1 = points[seq[s] - 1];
@@ -989,7 +719,6 @@
           opacity="${isCurrentLine ? 0.95 : 0.45}" />`;
       }
 
-      // Vẽ các đèn LED tại vị trí lỗ bulong
       const holesSvg = points.map(p => {
         const isActive = (p.num === activeHoleNum);
         const isDone = completedSet.has(p.num);
@@ -1023,18 +752,13 @@
 
       const svg = `
         <svg viewBox="0 0 440 440" class="w-full h-full">
-          <!-- Vành ngoài mặt bích -->
           <circle cx="${cx}" cy="${cy}" r="${outerR}" fill="#0f172a" stroke="#475569" stroke-width="4" />
-          <!-- Vòng tâm lỗ PCD nét đứt -->
           <circle cx="${cx}" cy="${cy}" r="${pcdR}" fill="none" stroke="#334155" stroke-width="1.5" stroke-dasharray="6 4" />
-          <!-- Lòng ống bên trong -->
           <circle cx="${cx}" cy="${cy}" r="${innerR}" fill="${pipeColor}" stroke="#64748b" stroke-width="3" />
           <circle cx="${cx}" cy="${cy}" r="${innerR - 14}" fill="#020617" stroke="#1e293b" stroke-width="2" />
 
-          <!-- Đường nối thứ tự sao -->
           ${starLines}
 
-          <!-- Thông tin trung tâm -->
           <text x="${cx}" y="${cy - 22}" font-size="13" font-weight="800" fill="#94a3b8" text-anchor="middle">
             ${state.pipeType === 'hdpe' ? 'ỐNG D' + spec.odHdpe : 'ỐNG DN' + spec.dn} (${state.pn})
           </text>
@@ -1045,7 +769,6 @@
             Bước ${state.ledStep + 1} / ${n} (${spec.bolt})
           </text>
 
-          <!-- Các đèn LED lỗ bulong -->
           ${holesSvg}
         </svg>
       `;
@@ -1053,11 +776,11 @@
       document.getElementById('led-diagram-container').innerHTML = svg;
       document.getElementById('led-step-counter').textContent = `${state.ledStep + 1} / ${n}`;
       document.getElementById('led-instruction-banner').innerHTML =
-        `Đang sáng đèn ĐỎ: Siết <span class="text-red-400 underline font-black">CON ỐC SỐ #${activeHoleNum}</span> (Bước ${state.ledStep + 1}/${n})`;
+        `Đang sáng đèn ĐỎ: Vặn <span class="text-red-400 underline font-black">CON ỐC SỐ #${activeHoleNum}</span> (Bước ${state.ledStep + 1}/${n})`;
     }
 
     // =========================================================================
-    // 9. ĐIỀU KHIỂN ĐÈN LED (TIẾN / LÙI / CHẠY TỰ ĐỘNG)
+    // 7. ĐIỀU KHIỂN ĐÈN LED (TIẾN / LÙI / CHẠY TỰ ĐỘNG)
     // =========================================================================
     function nextLedStep() {
       const spec = getAvailableSpecs().find(item => item.dn === state.dn);
@@ -1107,7 +830,6 @@
       }
     }
 
-    // Khởi chạy lần đầu
     window.addEventListener('DOMContentLoaded', () => {
       populatePnDropdown();
       populateDnDropdown();
