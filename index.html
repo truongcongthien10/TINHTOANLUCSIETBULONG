@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Tra Cứu Lắp Mặt Bích & Lực Siết Bulong (DN50 - DN1600)</title>
+  <title>Hướng Dẫn Siết Bulong Mặt Bích (DN50 - DN1600)</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700;800;900&family=JetBrains+Mono:wght@700;800&display=swap" rel="stylesheet">
   <style>
     body {
       font-family: 'Be Vietnam Pro', sans-serif;
-      background-color: #f1f5f9;
+      background-color: #e2e8f0;
       color: #0f172a;
       -webkit-tap-highlight-color: transparent;
     }
@@ -19,17 +19,17 @@
       font-family: 'JetBrains Mono', monospace;
     }
     @keyframes ledPulse {
-      0%, 100% { transform: scale(1); opacity: 0.95; }
-      50% { transform: scale(1.3); opacity: 0.35; }
+      0%, 100% { transform: scale(1); opacity: 0.9; }
+      50% { transform: scale(1.28); opacity: 0.3; }
     }
     .led-halo {
       transform-box: fill-box;
       transform-origin: center;
-      animation: ledPulse 1.15s infinite ease-in-out;
+      animation: ledPulse 1.1s infinite ease-in-out;
     }
     select.custom-select {
       appearance: none;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%230f172a'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2.5' d='M19 9l-7 7-7-7'/%3E%3C/svg%3E");
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%230f172a'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='3' d='M19 9l-7 7-7-7'/%3E%3C/svg%3E");
       background-repeat: no-repeat;
       background-position: right 1rem center;
       background-size: 1.4rem;
@@ -43,7 +43,7 @@
     <div class="max-w-4xl mx-auto px-4 py-3.5 flex items-center justify-between gap-3">
       <div class="flex items-center gap-3">
         <div class="w-11 h-11 rounded-xl bg-amber-400 text-slate-900 flex items-center justify-center shrink-0 shadow">
-          <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+          <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
             <circle cx="12" cy="12" r="9" />
             <circle cx="12" cy="12" r="4" />
             <circle cx="12" cy="5.5" r="0.9" fill="currentColor" />
@@ -53,110 +53,100 @@
           </svg>
         </div>
         <div>
-          <h1 class="text-lg sm:text-xl font-extrabold tracking-tight leading-tight">HƯỚNG DẪN SIẾT BULONG MẶT BÍCH</h1>
-          <p class="text-xs sm:text-sm text-amber-300 font-semibold">Gang • Thép • Nhựa HDPE (DN50 → DN1600)</p>
+          <h1 class="text-lg sm:text-xl font-black tracking-tight leading-tight">HƯỚNG DẪN SIẾT BULONG MẶT BÍCH</h1>
+          <p class="text-xs sm:text-sm text-amber-300 font-bold">Gang • Thép • Nhựa HDPE (DN50 → DN1600)</p>
         </div>
       </div>
-      <span class="hidden sm:inline-flex items-center gap-1.5 bg-slate-800 border border-slate-700 text-xs font-bold px-3 py-1.5 rounded-lg text-slate-200">
+      <span class="hidden sm:inline-flex items-center bg-slate-800 border border-slate-600 text-xs font-bold px-3 py-1.5 rounded-lg text-white">
         BS EN 1092 / ISO 7005
       </span>
     </div>
   </header>
 
-  <main class="max-w-4xl mx-auto px-3 sm:px-4 pt-5 space-y-6">
+  <main class="max-w-4xl mx-auto px-3 sm:px-4 pt-5 space-y-5">
 
-    <!-- BƯỚC 1: CHỌN VẬT LIỆU, CẤP ÁP LỰC, CỠ ỐNG & LOẠI BULONG -->
-    <section class="bg-white rounded-2xl shadow-sm border-2 border-slate-200 overflow-hidden">
-      <div class="bg-slate-900 text-white px-4 py-3 flex items-center gap-2.5">
-        <span class="w-7 h-7 rounded-lg bg-amber-400 text-slate-900 font-black flex items-center justify-center text-base">1</span>
-        <h2 class="font-extrabold text-base sm:text-lg tracking-wide">CHỌN LOẠI ỐNG, MẶT BÍCH & BULONG</h2>
+    <!-- BƯỚC 1: CHỌN VẬT LIỆU, ĐƯỜNG KÍNH, CẤP ÁP LỰC & LOẠI BULONG -->
+    <section class="bg-white rounded-2xl shadow-sm border-2 border-slate-300 overflow-hidden">
+      <div class="bg-blue-900 text-white px-4 py-3 flex items-center gap-2.5">
+        <span class="w-8 h-8 rounded-lg bg-amber-400 text-slate-950 font-black flex items-center justify-center text-base">1</span>
+        <h2 class="font-black text-base sm:text-lg tracking-wide">CHỌN LOẠI ỐNG, ĐƯỜNG KÍNH & BULONG</h2>
       </div>
 
       <div class="p-4 sm:p-5 space-y-5">
         <!-- 1A. CHỌN CHỦNG LOẠI ỐNG & MẶT BÍCH -->
         <div>
-          <label class="block text-sm font-extrabold text-slate-700 uppercase tracking-wide mb-2.5">
+          <label class="block text-sm font-black text-slate-900 uppercase tracking-wide mb-2.5">
             A. Chọn loại ống & mặt bích:
           </label>
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <button type="button" onclick="setPipeType('gang')" id="btn-pipe-gang"
               class="pipe-btn p-3.5 rounded-xl border-2 text-left transition-all flex sm:flex-col items-center sm:items-start gap-3 sm:gap-1.5">
-              <div class="w-10 h-10 rounded-lg bg-slate-800 text-white flex items-center justify-center font-black text-sm shrink-0">GANG</div>
+              <div class="w-11 h-10 rounded-lg bg-slate-900 text-white flex items-center justify-center font-black text-xs shrink-0">GANG</div>
               <div>
-                <div class="font-extrabold text-base leading-snug">Ống & Bích Gang</div>
-                <div class="text-xs opacity-80">Gang cầu (DN50 – DN1600)</div>
+                <div class="font-black text-base leading-snug">Ống & Bích Gang</div>
+                <div class="text-xs font-semibold opacity-85">DN50 – DN1600</div>
               </div>
             </button>
 
             <button type="button" onclick="setPipeType('thep')" id="btn-pipe-thep"
               class="pipe-btn p-3.5 rounded-xl border-2 text-left transition-all flex sm:flex-col items-center sm:items-start gap-3 sm:gap-1.5">
-              <div class="w-10 h-10 rounded-lg bg-blue-700 text-white flex items-center justify-center font-black text-sm shrink-0">THÉP</div>
+              <div class="w-11 h-10 rounded-lg bg-blue-700 text-white flex items-center justify-center font-black text-xs shrink-0">THÉP</div>
               <div>
-                <div class="font-extrabold text-base leading-snug">Ống & Bích Thép</div>
-                <div class="text-xs opacity-80">Thép hàn / mạ kẽm (DN50 – DN1600)</div>
+                <div class="font-black text-base leading-snug">Ống & Bích Thép</div>
+                <div class="text-xs font-semibold opacity-85">DN50 – DN1600</div>
               </div>
             </button>
 
             <button type="button" onclick="setPipeType('hdpe')" id="btn-pipe-hdpe"
               class="pipe-btn p-3.5 rounded-xl border-2 text-left transition-all flex sm:flex-col items-center sm:items-start gap-3 sm:gap-1.5">
-              <div class="w-10 h-10 rounded-lg bg-emerald-700 text-white flex items-center justify-center font-black text-xs shrink-0">HDPE</div>
+              <div class="w-11 h-10 rounded-lg bg-emerald-700 text-white flex items-center justify-center font-black text-xs shrink-0">HDPE</div>
               <div>
-                <div class="font-extrabold text-base leading-snug">Ống & Bích HDPE</div>
-                <div class="text-xs opacity-80">Bích lồng + Stub End (D63 – D1600)</div>
+                <div class="font-black text-base leading-snug">Ống & Bích HDPE</div>
+                <div class="text-xs font-semibold opacity-85">D63 – D1600</div>
               </div>
             </button>
           </div>
         </div>
 
-        <!-- 1B. CHỌN CẤP ÁP LỰC (PN) & DANH MỤC ĐƯỜNG KÍNH ỐNG (DROPDOWN LIST) -->
-        <div class="grid grid-cols-1 md:grid-cols-12 gap-4 bg-slate-50 p-3.5 sm:p-4 rounded-xl border border-slate-200">
-          <!-- Cấp áp lực PN -->
-          <div class="md:col-span-5">
-            <label for="select-pn" class="block text-sm font-extrabold text-slate-700 uppercase tracking-wide mb-2">
-              B. Chọn cấp ống / Áp lực (PN):
+        <!-- 1B. ĐÃ ĐẢO VỊ TRÍ: ĐƯỜNG KÍNH LÊN TRƯỚC, CẤP ÁP LỰC RA SAU & BỎ NÚT +/- -->
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-4 bg-slate-100 p-4 rounded-xl border-2 border-slate-300">
+          <!-- B. CHỌN ĐƯỜNG KÍNH ỐNG (LÊN TRƯỚC) -->
+          <div class="md:col-span-7">
+            <label for="select-dn" class="block text-sm font-black text-slate-900 uppercase tracking-wide mb-2">
+              B. Chọn đường kính ống:
             </label>
-            <select id="select-pn" onchange="onPnChange()"
-              class="custom-select w-full h-14 px-4 pr-10 rounded-xl border-2 border-slate-300 bg-white font-extrabold text-base text-slate-900 focus:border-blue-600 focus:outline-none shadow-sm">
+            <select id="select-dn" onchange="onDnChange()"
+              class="custom-select w-full h-14 px-4 pr-11 rounded-xl border-2 border-blue-700 bg-white font-black text-base sm:text-lg text-slate-950 focus:outline-none focus:ring-2 focus:ring-blue-500 shadow-sm">
             </select>
-            <p id="pn-hint" class="text-xs text-slate-600 font-medium mt-1.5"></p>
+            <p id="dn-hint" class="text-xs text-slate-700 font-bold mt-1.5"></p>
           </div>
 
-          <!-- Danh mục đường kính ống -->
-          <div class="md:col-span-7">
-            <label for="select-dn" class="block text-sm font-extrabold text-slate-700 uppercase tracking-wide mb-2">
-              C. Chọn đường kính ống (Danh sách):
+          <!-- C. CHỌN CẤP ỐNG / ÁP LỰC (RA SAU) -->
+          <div class="md:col-span-5">
+            <label for="select-pn" class="block text-sm font-black text-slate-900 uppercase tracking-wide mb-2">
+              C. Chọn cấp ống / Áp lực (PN):
             </label>
-            <div class="flex items-center gap-2">
-              <button type="button" onclick="stepDn(-1)" title="Cỡ nhỏ hơn"
-                class="w-14 h-14 rounded-xl bg-white border-2 border-slate-300 hover:bg-slate-100 active:scale-95 font-black text-2xl text-slate-800 flex items-center justify-center shrink-0 shadow-sm">
-                −
-              </button>
-              <select id="select-dn" onchange="onDnChange()"
-                class="custom-select w-full h-14 px-4 pr-10 rounded-xl border-2 border-blue-600 bg-white font-extrabold text-base sm:text-lg text-blue-900 focus:outline-none shadow-sm">
-              </select>
-              <button type="button" onclick="stepDn(1)" title="Cỡ lớn hơn"
-                class="w-14 h-14 rounded-xl bg-white border-2 border-slate-300 hover:bg-slate-100 active:scale-95 font-black text-2xl text-slate-800 flex items-center justify-center shrink-0 shadow-sm">
-                +
-              </button>
-            </div>
-            <p id="dn-hint" class="text-xs text-slate-600 font-semibold mt-1.5"></p>
+            <select id="select-pn" onchange="onPnChange()"
+              class="custom-select w-full h-14 px-4 pr-11 rounded-xl border-2 border-slate-400 bg-white font-black text-base text-slate-950 focus:border-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 shadow-sm">
+            </select>
+            <p id="pn-hint" class="text-xs text-slate-700 font-bold mt-1.5"></p>
           </div>
         </div>
 
-        <!-- 1C. CHỌN 2 LOẠI BULONG (INOX VS THÉP) -->
+        <!-- 1D. CHỌN 2 LOẠI BULONG -->
         <div>
-          <label class="block text-sm font-extrabold text-slate-700 uppercase tracking-wide mb-2.5">
+          <label class="block text-sm font-black text-slate-900 uppercase tracking-wide mb-2.5">
             D. Chọn loại Bulong:
           </label>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <button type="button" onclick="setBoltType('inox')" id="btn-bolt-inox"
               class="bolt-btn p-4 rounded-xl border-2 text-left transition-all flex items-start gap-3.5">
-              <div class="w-11 h-11 rounded-xl bg-sky-100 text-sky-800 border border-sky-300 flex items-center justify-center font-black text-xs shrink-0 mt-0.5">
+              <div class="w-12 h-11 rounded-xl bg-sky-100 text-sky-900 border-2 border-sky-400 flex items-center justify-center font-black text-xs shrink-0 mt-0.5">
                 INOX
               </div>
               <div>
-                <div class="font-extrabold text-base">1. Bulong Inox (304 / 316)</div>
-                <div class="text-xs mt-0.5 opacity-90 leading-relaxed">
+                <div class="font-black text-base text-slate-950">1. Bulong Inox (304 / 316)</div>
+                <div class="text-xs font-semibold text-slate-700 mt-0.5">
                   Bôi mỡ chống kẹt ren trước khi vặn.
                 </div>
               </div>
@@ -164,12 +154,12 @@
 
             <button type="button" onclick="setBoltType('thep')" id="btn-bolt-thep"
               class="bolt-btn p-4 rounded-xl border-2 text-left transition-all flex items-start gap-3.5">
-              <div class="w-11 h-11 rounded-xl bg-amber-100 text-amber-900 border border-amber-300 flex items-center justify-center font-black text-xs shrink-0 mt-0.5">
+              <div class="w-12 h-11 rounded-xl bg-amber-100 text-amber-950 border-2 border-amber-400 flex items-center justify-center font-black text-xs shrink-0 mt-0.5">
                 THÉP
               </div>
               <div>
-                <div class="font-extrabold text-base">2. Bulong Thép (Mạ kẽm / 8.8)</div>
-                <div class="text-xs mt-0.5 opacity-90 leading-relaxed">
+                <div class="font-black text-base text-slate-950">2. Bulong Thép (Mạ kẽm / 8.8)</div>
+                <div class="text-xs font-semibold text-slate-700 mt-0.5">
                   Xịt kẽm chống gỉ sau khi siết xong.
                 </div>
               </div>
@@ -179,103 +169,105 @@
       </div>
     </section>
 
-    <!-- BƯỚC 2: THÔNG SỐ CƠ BẢN CẦN BIẾT -->
-    <section class="bg-white rounded-2xl shadow-sm border-2 border-slate-200 overflow-hidden">
-      <div class="bg-slate-900 text-white px-4 py-3 flex items-center justify-between">
+    <!-- BƯỚC 2: THÔNG SỐ CƠ BẢN -->
+    <section class="bg-white rounded-2xl shadow-sm border-2 border-slate-300 overflow-hidden">
+      <div class="bg-blue-900 text-white px-4 py-3 flex items-center justify-between">
         <div class="flex items-center gap-2.5">
-          <span class="w-7 h-7 rounded-lg bg-amber-400 text-slate-900 font-black flex items-center justify-center text-base">2</span>
-          <h2 class="font-extrabold text-base sm:text-lg tracking-wide">THÔNG SỐ BULONG & CỜ LÊ</h2>
+          <span class="w-8 h-8 rounded-lg bg-amber-400 text-slate-950 font-black flex items-center justify-center text-base">2</span>
+          <h2 class="font-black text-base sm:text-lg tracking-wide">THÔNG SỐ BULONG & CỜ LÊ</h2>
         </div>
-        <span id="badge-summary" class="text-xs font-mono-tech bg-slate-800 text-amber-300 px-2.5 py-1 rounded-md font-bold"></span>
+        <span id="badge-summary" class="text-xs font-mono-tech bg-white text-blue-950 px-2.5 py-1 rounded-md font-extrabold"></span>
       </div>
 
       <div class="p-4 sm:p-5">
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-          <div class="bg-blue-50 border-2 border-blue-200 rounded-xl p-3.5 text-center">
-            <div class="text-xs font-extrabold text-blue-800 uppercase">Cỡ Bulong & Chiều Dài</div>
-            <div id="spec-bolt-size" class="font-mono-tech text-2xl sm:text-3xl font-black text-blue-950 my-1">M16 × 70</div>
-            <div id="spec-bolt-note" class="text-xs font-semibold text-blue-800">Ren hệ mét tiêu chuẩn</div>
+          <div class="bg-blue-50 border-2 border-blue-300 rounded-xl p-4 text-center">
+            <div class="text-xs font-black text-blue-900 uppercase">Cỡ Bulong & Chiều Dài</div>
+            <div id="spec-bolt-size" class="font-mono-tech text-3xl font-extrabold text-slate-950 my-1">M16 × 70</div>
+            <div id="spec-bolt-note" class="text-xs font-bold text-blue-900">Ren hệ mét tiêu chuẩn</div>
           </div>
 
-          <div class="bg-amber-50 border-2 border-amber-300 rounded-xl p-3.5 text-center">
-            <div class="text-xs font-extrabold text-amber-900 uppercase">Số Lượng </div>
-            <div id="spec-bolt-qty" class="font-mono-tech text-2xl sm:text-3xl font-black text-amber-950 my-1">8 BỘ</div>
-            <div class="text-xs font-semibold text-amber-900">1 Bulong + 1 Đai ốc + 2 Long đền</div>
+          <div class="bg-amber-50 border-2 border-amber-400 rounded-xl p-4 text-center">
+            <div class="text-xs font-black text-amber-950 uppercase">Số Lượng Cần Lấy</div>
+            <div id="spec-bolt-qty" class="font-mono-tech text-3xl font-extrabold text-slate-950 my-1">8 BỘ</div>
+            <div class="text-xs font-bold text-amber-950">1 Bulong + 1 Đai ốc + 2 Long đền</div>
           </div>
 
-          <div class="bg-emerald-50 border-2 border-emerald-300 rounded-xl p-3.5 text-center">
-            <div class="text-xs font-extrabold text-emerald-900 uppercase">Cỡ Cờ Lê & Đầu Khẩu</div>
-            <div id="spec-wrench" class="font-mono-tech text-2xl sm:text-3xl font-black text-emerald-950 my-1">24</div>
-            <div id="spec-drive" class="text-xs font-semibold text-emerald-900">Đầu khẩu 1/2" hoặc 3/4"</div>
+          <div class="bg-emerald-50 border-2 border-emerald-400 rounded-xl p-4 text-center">
+            <div class="text-xs font-black text-emerald-950 uppercase">Cỡ Cờ Lê & Đầu Khẩu</div>
+            <div id="spec-wrench" class="font-mono-tech text-3xl font-extrabold text-slate-950 my-1">SỐ 24</div>
+            <div id="spec-drive" class="text-xs font-bold text-emerald-950">Đầu khẩu 1/2" hoặc 3/4"</div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- BƯỚC 3: HƯỚNG DẪN CÁCH VẶN BULONG, LỰC SIẾT & SƠ ĐỒ ĐÈN LED -->
-    <section class="bg-white rounded-2xl shadow-sm border-2 border-slate-200 overflow-hidden">
-      <div class="bg-slate-900 text-white px-4 py-3 flex items-center gap-2.5">
-        <span class="w-7 h-7 rounded-lg bg-amber-400 text-slate-900 font-black flex items-center justify-center text-base">3</span>
-        <h2 class="font-extrabold text-base sm:text-lg tracking-wide">CÁCH VẶN BULONG & SƠ ĐỒ ĐÈN LED</h2>
+    <!-- BƯỚC 3: CÁCH VẶN BULONG & SƠ ĐỒ ĐÈN LED (NỀN SÁNG TƯƠNG PHẢN CAO CHO BAN NGÀY) -->
+    <section class="bg-white rounded-2xl shadow-sm border-2 border-slate-300 overflow-hidden">
+      <div class="bg-blue-900 text-white px-4 py-3 flex items-center gap-2.5">
+        <span class="w-8 h-8 rounded-lg bg-amber-400 text-slate-950 font-black flex items-center justify-center text-base">3</span>
+        <h2 class="font-black text-base sm:text-lg tracking-wide">CÁCH VẶN BULONG & SƠ ĐỒ ĐÈN LED</h2>
       </div>
 
       <div class="p-4 sm:p-5 space-y-5">
-        <!-- BẢNG LỰC SIẾT & 3 LƯỢT VẶN -->
-        <div class="bg-slate-900 text-white rounded-2xl p-4 sm:p-5 border-2 border-slate-800">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-700">
+        <!-- BẢNG LỰC SIẾT & 3 LƯỢT VẶN (TÔNG SÁNG RÕ RÀNG NGOÀI TRỜI) -->
+        <div class="bg-slate-50 rounded-2xl p-4 sm:p-5 border-2 border-slate-300">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b-2 border-slate-200">
             <div>
-              <div class="text-xs font-bold text-amber-400 uppercase tracking-wider">Lực siết chuẩn (100%) cài trên Cần Siết Lực:</div>
-              <div id="torque-combo-title" class="text-sm sm:text-base font-bold text-slate-200 mt-0.5">
+              <div class="text-xs sm:text-sm font-black text-blue-900 uppercase tracking-wide">
+                Lực siết chuẩn (100%) cài trên Cần Siết Lực:
+              </div>
+              <div id="torque-combo-title" class="text-sm sm:text-base font-extrabold text-slate-800 mt-0.5">
                 Bích Gang • Bulong Inox • M16
               </div>
             </div>
-            <div class="flex items-baseline gap-3 bg-slate-800 px-4 py-2.5 rounded-xl border border-slate-700">
+            <div class="flex items-baseline justify-center gap-3 bg-amber-100 px-5 py-3 rounded-xl border-2 border-amber-500 shadow-xs">
               <div>
-                <span id="torque-nm" class="font-mono-tech text-3xl sm:text-4xl font-black text-amber-400">100</span>
-                <span class="text-sm font-extrabold text-amber-200 ml-1">N.m</span>
+                <span id="torque-nm" class="font-mono-tech text-3xl sm:text-4xl font-extrabold text-slate-950">100</span>
+                <span class="text-sm font-black text-slate-900 ml-1">N.m</span>
               </div>
-              <span class="text-slate-500 font-bold">|</span>
+              <span class="text-amber-700 font-black text-xl">|</span>
               <div>
-                <span id="torque-kgfm" class="font-mono-tech text-xl sm:text-2xl font-extrabold text-emerald-400">10.2</span>
-                <span class="text-xs font-bold text-emerald-200 ml-1">kgf.m</span>
+                <span id="torque-kgfm" class="font-mono-tech text-2xl font-extrabold text-emerald-800">10.2</span>
+                <span class="text-xs font-black text-emerald-900 ml-1">kgf.m</span>
               </div>
             </div>
           </div>
 
           <!-- CHIA 3 LƯỢT SIẾT -->
-          <div class="grid grid-cols-3 gap-2.5 pt-4">
-            <div class="bg-slate-800/90 rounded-xl p-3 border border-slate-700 text-center">
-              <div class="text-[11px] sm:text-xs font-extrabold text-sky-400 uppercase">Lượt 1: Gá đều (30%)</div>
-              <div id="stage-1-nm" class="font-mono-tech text-lg sm:text-2xl font-black text-white mt-1">30 N.m</div>
-              <div class="text-[11px] text-slate-300 mt-0.5">Vặn đối xứng hình sao</div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-4">
+            <div class="bg-sky-50 rounded-xl p-3.5 border-2 border-sky-400 text-center">
+              <div class="text-xs font-black text-sky-900 uppercase">Lượt 1: Gá đều (30%)</div>
+              <div id="stage-1-nm" class="font-mono-tech text-2xl sm:text-3xl font-extrabold text-slate-950 mt-1">30 N.m</div>
+              <div class="text-xs font-bold text-slate-700 mt-0.5">Vặn đối xứng hình sao</div>
             </div>
-            <div class="bg-slate-800/90 rounded-xl p-3 border border-slate-700 text-center">
-              <div class="text-[11px] sm:text-xs font-extrabold text-amber-400 uppercase">Lượt 2: Ép gioăng (70%)</div>
-              <div id="stage-2-nm" class="font-mono-tech text-lg sm:text-2xl font-black text-white mt-1">70 N.m</div>
-              <div class="text-[11px] text-slate-300 mt-0.5">Vặn đối xứng hình sao</div>
+            <div class="bg-amber-50 rounded-xl p-3.5 border-2 border-amber-400 text-center">
+              <div class="text-xs font-black text-amber-950 uppercase">Lượt 2: Ép gioăng (70%)</div>
+              <div id="stage-2-nm" class="font-mono-tech text-2xl sm:text-3xl font-extrabold text-slate-950 mt-1">70 N.m</div>
+              <div class="text-xs font-bold text-slate-700 mt-0.5">Vặn đối xứng hình sao</div>
             </div>
-            <div class="bg-emerald-950/80 rounded-xl p-3 border-2 border-emerald-500 text-center">
-              <div class="text-[11px] sm:text-xs font-extrabold text-emerald-400 uppercase">Lượt 3: Đủ lực (100%)</div>
-              <div id="stage-3-nm" class="font-mono-tech text-lg sm:text-2xl font-black text-emerald-300 mt-1">100 N.m</div>
-              <div class="text-[11px] text-emerald-200 mt-0.5">Nghe "Tạch" thì dừng</div>
+            <div class="bg-emerald-50 rounded-xl p-3.5 border-2 border-emerald-600 text-center shadow-xs">
+              <div class="text-xs font-black text-emerald-950 uppercase">Lượt 3: Đủ lực (100%)</div>
+              <div id="stage-3-nm" class="font-mono-tech text-2xl sm:text-3xl font-extrabold text-emerald-950 mt-1">100 N.m</div>
+              <div class="text-xs font-extrabold text-emerald-800 mt-0.5">Nghe "Tạch" thì dừng</div>
             </div>
           </div>
 
-          <!-- BẢNG SO SÁNH NHANH LỰC SIẾT 3 LOẠI BÍCH & 2 LOẠI BULONG -->
-          <div class="mt-4 pt-3 border-t border-slate-800">
-            <div class="text-xs font-bold text-slate-400 uppercase mb-2">
-              Đối chiếu lực siết (N.m) cỡ <span id="compare-bolt-name" class="text-white">M16</span> theo mặt bích:
+          <!-- BẢNG SO SÁNH NHANH (TÔNG SÁNG TƯƠNG PHẢN CAO) -->
+          <div class="mt-4 pt-4 border-t-2 border-slate-200">
+            <div class="text-xs sm:text-sm font-black text-slate-800 uppercase mb-2.5">
+              Đối chiếu lực siết (N.m) cỡ <span id="compare-bolt-name" class="text-blue-900 underline">M16</span> theo mặt bích:
             </div>
-            <div class="overflow-x-auto">
-              <table class="w-full text-xs sm:text-sm text-left border-collapse">
+            <div class="overflow-x-auto rounded-xl border-2 border-slate-300 bg-white">
+              <table class="w-full text-sm text-left border-collapse">
                 <thead>
-                  <tr class="bg-slate-800 text-slate-300">
-                    <th class="p-2 rounded-tl-lg">Loại Mặt Bích</th>
-                    <th class="p-2 text-center">Bulong Inox</th>
-                    <th class="p-2 text-center rounded-tr-lg">Bulong Thép</th>
+                  <tr class="bg-slate-200 text-slate-900 font-black border-b-2 border-slate-300">
+                    <th class="p-2.5 sm:p-3">Loại Mặt Bích</th>
+                    <th class="p-2.5 sm:p-3 text-center">Bulong Inox</th>
+                    <th class="p-2.5 sm:p-3 text-center">Bulong Thép</th>
                   </tr>
                 </thead>
-                <tbody id="torque-matrix-body" class="divide-y divide-slate-800 font-mono-tech">
+                <tbody id="torque-matrix-body" class="divide-y divide-slate-200 font-mono-tech">
                 </tbody>
               </table>
             </div>
@@ -285,29 +277,29 @@
         <!-- CẢNH BÁO AN TOÀN KỸ THUẬT -->
         <div id="safety-alert" class="rounded-xl p-3.5 border-2 flex items-start gap-3"></div>
 
-        <!-- SƠ ĐỒ ĐÈN LED HƯỚNG DẪN THỨ TỰ SIẾT -->
-        <div class="bg-slate-950 text-white rounded-2xl p-4 sm:p-5 border-2 border-slate-800">
+        <!-- SƠ ĐỒ ĐÈN LED HƯỚNG DẪN THỨ TỰ VẶN (NỀN SÁNG RÕ RÀNG BAN NGÀY) -->
+        <div class="bg-slate-50 text-slate-900 rounded-2xl p-4 sm:p-5 border-2 border-slate-300">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
             <div>
-              <h3 class="font-extrabold text-base sm:text-lg text-amber-400 flex items-center gap-2">
-                <span class="inline-block w-3 h-3 rounded-full bg-red-500 animate-ping"></span>
+              <h3 class="font-black text-base sm:text-lg text-slate-950 flex items-center gap-2">
+                <span class="inline-block w-3.5 h-3.5 rounded-full bg-red-600 animate-ping"></span>
                 SƠ ĐỒ ĐÈN LED CHỈ THỨ TỰ VẶN
               </h3>
-              <p id="led-subtitle" class="text-xs text-slate-300 mt-0.5">
-                Đèn ĐỎ nhấp nháy = Ốc đang vặn • Đèn XANH = Đã vặn xong
+              <p class="text-xs sm:text-sm font-bold text-slate-700 mt-0.5">
+                Đèn <span class="text-red-700">ĐỎ</span> nhấp nháy = Ốc đang vặn • Đèn <span class="text-emerald-700">XANH</span> = Đã vặn xong
               </p>
             </div>
-            <div class="text-xs font-mono-tech bg-slate-900 border border-slate-700 px-3 py-1.5 rounded-lg text-slate-200">
-              Bước: <span id="led-step-counter" class="text-amber-400 font-black">1 / 8</span>
+            <div class="text-sm font-mono-tech bg-white border-2 border-slate-400 px-3.5 py-1.5 rounded-lg text-slate-950 font-extrabold">
+              Bước: <span id="led-step-counter" class="text-red-700 font-black">1 / 8</span>
             </div>
           </div>
 
           <!-- KHUNG SVG ĐÈN LED -->
-          <div class="flex flex-col items-center justify-center bg-slate-900/70 rounded-xl p-2 sm:p-4 border border-slate-800">
+          <div class="flex flex-col items-center justify-center bg-white rounded-xl p-2 sm:p-4 border-2 border-slate-300 shadow-inner">
             <div id="led-diagram-container" class="w-full max-w-[440px] aspect-square flex items-center justify-center"></div>
 
             <!-- THANH TRẠNG THÁI BƯỚC HIỆN TẠI -->
-            <div id="led-instruction-banner" class="w-full mt-2 bg-slate-800 border border-slate-700 rounded-xl px-4 py-2.5 text-center text-sm sm:text-base font-bold text-amber-300">
+            <div id="led-instruction-banner" class="w-full mt-3 bg-amber-100 border-2 border-amber-500 rounded-xl px-4 py-3 text-center text-sm sm:text-base font-black text-slate-950">
               Bấm "ỐC TIẾP THEO" hoặc "CHẠY TỰ ĐỘNG" để xem thứ tự vặn
             </div>
           </div>
@@ -315,15 +307,15 @@
           <!-- NÚT ĐIỀU KHIỂN ĐÈN LED -->
           <div class="grid grid-cols-3 gap-2.5 mt-4">
             <button type="button" onclick="prevLedStep()"
-              class="h-12 sm:h-14 rounded-xl bg-slate-800 hover:bg-slate-700 active:scale-95 border border-slate-600 font-extrabold text-xs sm:text-sm text-white flex items-center justify-center gap-1">
+              class="h-14 rounded-xl bg-white hover:bg-slate-200 active:scale-95 border-2 border-slate-400 font-black text-sm text-slate-900 flex items-center justify-center gap-1 shadow-sm">
               ◀ Lùi lại
             </button>
             <button type="button" onclick="toggleAutoPlay()" id="btn-autoplay"
-              class="h-12 sm:h-14 rounded-xl bg-amber-400 hover:bg-amber-300 active:scale-95 font-black text-xs sm:text-sm text-slate-950 flex items-center justify-center gap-1.5 shadow">
+              class="h-14 rounded-xl bg-amber-400 hover:bg-amber-300 active:scale-95 border-2 border-amber-600 font-black text-sm text-slate-950 flex items-center justify-center gap-1.5 shadow-sm">
               ▶ Chạy tự động
             </button>
             <button type="button" onclick="nextLedStep()"
-              class="h-12 sm:h-14 rounded-xl bg-emerald-600 hover:bg-emerald-500 active:scale-95 font-extrabold text-xs sm:text-sm text-white flex items-center justify-center gap-1 shadow">
+              class="h-14 rounded-xl bg-emerald-600 hover:bg-emerald-500 active:scale-95 border-2 border-emerald-800 font-black text-sm text-white flex items-center justify-center gap-1 shadow-sm">
               Ốc tiếp theo ▶
             </button>
           </div>
@@ -411,9 +403,9 @@
         name: 'Ống & Bích Gang cầu',
         shortName: 'Bích Gang',
         pns: [
-          { id: 'PN10', label: 'PN10 (Áp lực 10 bar)', desc: 'Mạng lưới cấp nước phân phối tiêu chuẩn' },
-          { id: 'PN16', label: 'PN16 (Áp lực 16 bar)', desc: 'Tuyến ống truyền tải chính, trạm bơm' },
-          { id: 'PN25', label: 'PN25 (Áp lực 25 bar)', desc: 'Tuyến ống đẩy áp lực cao (DN50 – DN1000)' }
+          { id: 'PN10', label: 'PN10 (Áp lực 10 bar)', desc: 'Mạng lưới cấp nước phân phối' },
+          { id: 'PN16', label: 'PN16 (Áp lực 16 bar)', desc: 'Tuyến truyền tải, trạm bơm' },
+          { id: 'PN25', label: 'PN25 (Áp lực 25 bar)', desc: 'Áp lực cao (DN50 – DN1000)' }
         ],
         maxDnByPn: { PN10: 1600, PN16: 1600, PN25: 1000 }
       },
@@ -421,18 +413,18 @@
         name: 'Ống & Bích Thép',
         shortName: 'Bích Thép',
         pns: [
-          { id: 'PN10', label: 'PN10 (Áp lực 10 bar)', desc: 'Mặt bích thép phẳng / cổ hàn PN10' },
-          { id: 'PN16', label: 'PN16 (Áp lực 16 bar)', desc: 'Mặt bích thép tiêu chuẩn trạm bơm, nhà máy nước' },
-          { id: 'PN25', label: 'PN25 (Áp lực 25 bar)', desc: 'Tuyến ống thép chịu áp lực cao (DN50 – DN1000)' }
+          { id: 'PN10', label: 'PN10 (Áp lực 10 bar)', desc: 'Bích thép phẳng / cổ hàn' },
+          { id: 'PN16', label: 'PN16 (Áp lực 16 bar)', desc: 'Trạm bơm, nhà máy nước' },
+          { id: 'PN25', label: 'PN25 (Áp lực 25 bar)', desc: 'Áp lực cao (DN50 – DN1000)' }
         ],
         maxDnByPn: { PN10: 1600, PN16: 1600, PN25: 1000 }
       },
       hdpe: {
-        name: 'Ống & Bích Nhựa HDPE (Bích lồng + Stub End)',
+        name: 'Ống & Bích Nhựa HDPE',
         shortName: 'Bích Nhựa HDPE',
         pns: [
-          { id: 'PN10', label: 'PN10 / SDR17 (10 bar)', desc: 'Ống HDPE PE100 cấp nước sạch tiêu chuẩn' },
-          { id: 'PN16', label: 'PN16 / SDR11 (16 bar)', desc: 'Ống HDPE PE100 thành dày chịu áp cao (D63 – D1200)' }
+          { id: 'PN10', label: 'PN10 / SDR17 (10 bar)', desc: 'HDPE PE100 tiêu chuẩn' },
+          { id: 'PN16', label: 'PN16 / SDR11 (16 bar)', desc: 'HDPE thành dày (D63 – D1200)' }
         ],
         maxDnByPn: { PN10: 1600, PN16: 1200 }
       }
@@ -457,7 +449,7 @@
     let state = {
       pipeType: 'gang',
       pn: 'PN10',
-      dn: 100,
+      dn: 300,
       boltType: 'inox',
       ledStep: 0,
       autoTimer: null
@@ -530,17 +522,6 @@
       renderAll();
     }
 
-    function stepDn(delta) {
-      const list = getAvailableSpecs();
-      const idx = list.findIndex(item => item.dn === state.dn);
-      const nextIdx = Math.min(list.length - 1, Math.max(0, idx + delta));
-      state.dn = list[nextIdx].dn;
-      document.getElementById('select-dn').value = state.dn;
-      stopAutoPlay();
-      state.ledStep = 0;
-      renderAll();
-    }
-
     function setBoltType(type) {
       state.boltType = type;
       renderAll();
@@ -579,18 +560,18 @@
       ['gang', 'thep', 'hdpe'].forEach(t => {
         const btn = document.getElementById(`btn-pipe-${t}`);
         if (t === state.pipeType) {
-          btn.className = 'pipe-btn p-3.5 rounded-xl border-2 border-blue-600 bg-blue-600 text-white text-left transition-all flex sm:flex-col items-center sm:items-start gap-3 sm:gap-1.5 shadow-md';
+          btn.className = 'pipe-btn p-3.5 rounded-xl border-2 border-blue-800 bg-blue-700 text-white text-left transition-all flex sm:flex-col items-center sm:items-start gap-3 sm:gap-1.5 shadow-md';
         } else {
-          btn.className = 'pipe-btn p-3.5 rounded-xl border-2 border-slate-200 bg-white hover:border-blue-300 text-slate-800 text-left transition-all flex sm:flex-col items-center sm:items-start gap-3 sm:gap-1.5';
+          btn.className = 'pipe-btn p-3.5 rounded-xl border-2 border-slate-300 bg-white hover:border-blue-500 text-slate-900 text-left transition-all flex sm:flex-col items-center sm:items-start gap-3 sm:gap-1.5';
         }
       });
 
       ['inox', 'thep'].forEach(b => {
         const btn = document.getElementById(`btn-bolt-${b}`);
         if (b === state.boltType) {
-          btn.className = 'bolt-btn p-4 rounded-xl border-2 border-blue-600 bg-blue-50 text-blue-950 text-left transition-all flex items-start gap-3.5 shadow-sm ring-2 ring-blue-600/20';
+          btn.className = 'bolt-btn p-4 rounded-xl border-2 border-blue-700 bg-blue-50 text-left transition-all flex items-start gap-3.5 shadow-sm ring-2 ring-blue-600/20';
         } else {
-          btn.className = 'bolt-btn p-4 rounded-xl border-2 border-slate-200 bg-white hover:border-blue-300 text-slate-700 text-left transition-all flex items-start gap-3.5';
+          btn.className = 'bolt-btn p-4 rounded-xl border-2 border-slate-300 bg-white hover:border-blue-400 text-left transition-all flex items-start gap-3.5';
         }
       });
 
@@ -602,8 +583,8 @@
       const torqueKgfm = (torqueNm / 9.80665).toFixed(1);
 
       document.getElementById('dn-hint').textContent = state.pipeType === 'hdpe'
-        ? `Ống HDPE ngoài D${spec.odHdpe}mm • Đường kính tâm lỗ bulong PCD = ${spec.pcd}mm`
-        : `Đường kính danh nghĩa DN${spec.dn} • Đường kính tâm lỗ bulong PCD = ${spec.pcd}mm`;
+        ? `Ống HDPE D${spec.odHdpe}mm • Vòng tâm lỗ PCD = ${spec.pcd}mm`
+        : `Đường kính DN${spec.dn} • Vòng tâm lỗ PCD = ${spec.pcd}mm`;
 
       document.getElementById('badge-summary').textContent =
         `${PIPE_CONFIG[state.pipeType].shortName} • ${state.pn} • ${state.pipeType === 'hdpe' ? 'D' + spec.odHdpe : 'DN' + spec.dn}`;
@@ -637,10 +618,10 @@
         const valInox = boltInfo.torque[r.key].inox;
         const valThep = boltInfo.torque[r.key].thep;
         return `
-          <tr class="${isCurrentRow ? 'bg-slate-800/90 text-amber-300 font-bold' : 'text-slate-300'}">
-            <td class="p-2 font-sans">${r.label} ${isCurrentRow ? '◀' : ''}</td>
-            <td class="p-2 text-center ${isCurrentRow && state.boltType === 'inox' ? 'bg-amber-400 text-slate-950 font-black rounded' : ''}">${valInox} N.m</td>
-            <td class="p-2 text-center ${isCurrentRow && state.boltType === 'thep' ? 'bg-amber-400 text-slate-950 font-black rounded' : ''}">${valThep} N.m</td>
+          <tr class="${isCurrentRow ? 'bg-blue-50 text-slate-950 font-black' : 'bg-white text-slate-700 font-bold'}">
+            <td class="p-2.5 sm:p-3 font-sans">${r.label} ${isCurrentRow ? '◄' : ''}</td>
+            <td class="p-2.5 sm:p-3 text-center ${isCurrentRow && state.boltType === 'inox' ? 'bg-amber-400 text-slate-950 font-black' : ''}">${valInox} N.m</td>
+            <td class="p-2.5 sm:p-3 text-center ${isCurrentRow && state.boltType === 'thep' ? 'bg-amber-400 text-slate-950 font-black' : ''}">${valThep} N.m</td>
           </tr>
         `;
       }).join('');
@@ -672,15 +653,15 @@
         msgs.push(`<b>Ống lớn (DN${spec.dn}):</b> Nên 2 người đứng đối diện 180° vặn cùng lúc theo sơ đồ LED.`);
       }
 
-      box.className = 'rounded-xl p-3.5 border-2 border-amber-400 bg-amber-50 text-amber-950 flex items-start gap-3';
+      box.className = 'rounded-xl p-4 border-2 border-amber-500 bg-amber-50 text-slate-950 flex items-start gap-3';
       box.innerHTML = `
-        <div class="w-8 h-8 rounded-lg bg-amber-400 text-slate-950 font-black flex items-center justify-center shrink-0 mt-0.5">!</div>
-        <div class="text-xs sm:text-sm space-y-1 leading-relaxed">${msgs.map(m => `<div>• ${m}</div>`).join('')}</div>
+        <div class="w-8 h-8 rounded-lg bg-amber-400 border border-amber-600 text-slate-950 font-black flex items-center justify-center shrink-0 mt-0.5 text-lg">!</div>
+        <div class="text-xs sm:text-sm font-semibold space-y-1.5 leading-relaxed">${msgs.map(m => `<div>• ${m}</div>`).join('')}</div>
       `;
     }
 
     // =========================================================================
-    // 6. VẼ SƠ ĐỒ ĐÈN LED HƯỚNG DẪN THỨ TỰ VẶN
+    // 6. VẼ SƠ ĐỒ ĐÈN LED HƯỚNG DẪN THỨ TỰ VẶN (TÔNG SÁNG RÕ NÉT NGOÀI TRỜI)
     // =========================================================================
     function renderLedDiagram(spec) {
       const n = spec.holes;
@@ -694,8 +675,8 @@
       const outerR = 186;
       const pcdR = 148;
       const innerR = 104;
-      const holeR = n <= 8 ? 17 : (n <= 16 ? 13 : (n <= 28 ? 10 : 8));
-      const fontSize = n <= 8 ? 13 : (n <= 16 ? 10.5 : (n <= 28 ? 8.5 : 7));
+      const holeR = n <= 8 ? 18 : (n <= 16 ? 14 : (n <= 28 ? 10.5 : 8.5));
+      const fontSize = n <= 8 ? 14 : (n <= 16 ? 11.5 : (n <= 28 ? 9 : 7.5));
 
       const points = [];
       for (let i = 0; i < n; i++) {
@@ -713,33 +694,33 @@
         const p2 = points[seq[s + 1] - 1];
         const isCurrentLine = (s === state.ledStep - 1);
         starLines += `<line x1="${p1.x.toFixed(1)}" y1="${p1.y.toFixed(1)}" x2="${p2.x.toFixed(1)}" y2="${p2.y.toFixed(1)}"
-          stroke="${isCurrentLine ? '#ef4444' : '#10b981'}"
-          stroke-width="${isCurrentLine ? 2.5 : 1.3}"
-          stroke-dasharray="${isCurrentLine ? 'none' : '4 3'}"
-          opacity="${isCurrentLine ? 0.95 : 0.45}" />`;
+          stroke="${isCurrentLine ? '#dc2626' : '#059669'}"
+          stroke-width="${isCurrentLine ? 3 : 1.6}"
+          stroke-dasharray="${isCurrentLine ? 'none' : '5 3'}"
+          opacity="${isCurrentLine ? 1 : 0.55}" />`;
       }
 
       const holesSvg = points.map(p => {
         const isActive = (p.num === activeHoleNum);
         const isDone = completedSet.has(p.num);
 
-        let fill = '#1e293b';
-        let stroke = '#64748b';
-        let textFill = '#cbd5e1';
+        let fill = '#f8fafc';
+        let stroke = '#475569';
+        let textFill = '#0f172a';
 
         if (isActive) {
-          fill = '#ef4444';
-          stroke = '#fef08a';
+          fill = '#dc2626';
+          stroke = '#7f1d1d';
           textFill = '#ffffff';
         } else if (isDone) {
-          fill = '#10b981';
-          stroke = '#a7f3d0';
-          textFill = '#022c22';
+          fill = '#16a34a';
+          stroke = '#14532d';
+          textFill = '#ffffff';
         }
 
         return `
           <g onclick="jumpToStepByHole(${p.num})" style="cursor:pointer;">
-            ${isActive ? `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${holeR + 7}" fill="#ef4444" class="led-halo" />` : ''}
+            ${isActive ? `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${holeR + 8}" fill="#ef4444" class="led-halo" />` : ''}
             <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${holeR}" fill="${fill}" stroke="${stroke}" stroke-width="${isActive ? 3 : 2}" />
             <text x="${p.x.toFixed(1)}" y="${(p.y + fontSize * 0.36).toFixed(1)}"
               font-size="${fontSize}" font-weight="900" font-family="JetBrains Mono, monospace"
@@ -748,24 +729,28 @@
         `;
       }).join('');
 
-      const pipeColor = state.pipeType === 'hdpe' ? '#065f46' : (state.pipeType === 'thep' ? '#1e3a8a' : '#334155');
+      const pipeBg = state.pipeType === 'hdpe' ? '#ecfdf5' : (state.pipeType === 'thep' ? '#eff6ff' : '#f1f5f9');
+      const pipeStroke = state.pipeType === 'hdpe' ? '#059669' : (state.pipeType === 'thep' ? '#1d4ed8' : '#334155');
 
       const svg = `
         <svg viewBox="0 0 440 440" class="w-full h-full">
-          <circle cx="${cx}" cy="${cy}" r="${outerR}" fill="#0f172a" stroke="#475569" stroke-width="4" />
-          <circle cx="${cx}" cy="${cy}" r="${pcdR}" fill="none" stroke="#334155" stroke-width="1.5" stroke-dasharray="6 4" />
-          <circle cx="${cx}" cy="${cy}" r="${innerR}" fill="${pipeColor}" stroke="#64748b" stroke-width="3" />
-          <circle cx="${cx}" cy="${cy}" r="${innerR - 14}" fill="#020617" stroke="#1e293b" stroke-width="2" />
+          <!-- Vành ngoài mặt bích -->
+          <circle cx="${cx}" cy="${cy}" r="${outerR}" fill="#e2e8f0" stroke="#334155" stroke-width="4" />
+          <!-- Vòng tâm lỗ PCD -->
+          <circle cx="${cx}" cy="${cy}" r="${pcdR}" fill="none" stroke="#64748b" stroke-width="1.8" stroke-dasharray="6 4" />
+          <!-- Lòng ống bên trong -->
+          <circle cx="${cx}" cy="${cy}" r="${innerR}" fill="${pipeBg}" stroke="${pipeStroke}" stroke-width="4" />
+          <circle cx="${cx}" cy="${cy}" r="${innerR - 12}" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" />
 
           ${starLines}
 
-          <text x="${cx}" y="${cy - 22}" font-size="13" font-weight="800" fill="#94a3b8" text-anchor="middle">
+          <text x="${cx}" y="${cy - 24}" font-size="13" font-weight="900" fill="#334155" text-anchor="middle">
             ${state.pipeType === 'hdpe' ? 'ỐNG D' + spec.odHdpe : 'ỐNG DN' + spec.dn} (${state.pn})
           </text>
-          <text x="${cx}" y="${cy + 6}" font-size="24" font-weight="900" font-family="JetBrains Mono, monospace" fill="#fbbf24" text-anchor="middle">
+          <text x="${cx}" y="${cy + 6}" font-size="25" font-weight="900" font-family="JetBrains Mono, monospace" fill="#b91c1c" text-anchor="middle">
             ỐC SỐ #${activeHoleNum}
           </text>
-          <text x="${cx}" y="${cy + 28}" font-size="12" font-weight="700" fill="#34d399" text-anchor="middle">
+          <text x="${cx}" y="${cy + 30}" font-size="13" font-weight="800" fill="#047857" text-anchor="middle">
             Bước ${state.ledStep + 1} / ${n} (${spec.bolt})
           </text>
 
@@ -776,7 +761,7 @@
       document.getElementById('led-diagram-container').innerHTML = svg;
       document.getElementById('led-step-counter').textContent = `${state.ledStep + 1} / ${n}`;
       document.getElementById('led-instruction-banner').innerHTML =
-        `Đang sáng đèn ĐỎ: Vặn <span class="text-red-400 underline font-black">CON ỐC SỐ #${activeHoleNum}</span> (Bước ${state.ledStep + 1}/${n})`;
+        `Đang sáng đèn ĐỎ: Vặn <span class="text-red-700 underline font-black">CON ỐC SỐ #${activeHoleNum}</span> (Bước ${state.ledStep + 1}/${n})`;
     }
 
     // =========================================================================
@@ -810,8 +795,7 @@
       } else {
         const btn = document.getElementById('btn-autoplay');
         btn.innerHTML = '⏸ Dừng lại';
-        btn.classList.remove('bg-amber-400', 'hover:bg-amber-300');
-        btn.classList.add('bg-red-500', 'hover:bg-red-400', 'text-white');
+        btn.className = 'h-14 rounded-xl bg-red-600 hover:bg-red-500 active:scale-95 border-2 border-red-800 font-black text-sm text-white flex items-center justify-center gap-1.5 shadow-sm';
         state.autoTimer = setInterval(() => {
           nextLedStep();
         }, 1200);
@@ -826,7 +810,7 @@
       const btn = document.getElementById('btn-autoplay');
       if (btn) {
         btn.innerHTML = '▶ Chạy tự động';
-        btn.className = 'h-12 sm:h-14 rounded-xl bg-amber-400 hover:bg-amber-300 active:scale-95 font-black text-xs sm:text-sm text-slate-950 flex items-center justify-center gap-1.5 shadow';
+        btn.className = 'h-14 rounded-xl bg-amber-400 hover:bg-amber-300 active:scale-95 border-2 border-amber-600 font-black text-sm text-slate-950 flex items-center justify-center gap-1.5 shadow-sm';
       }
     }
 
